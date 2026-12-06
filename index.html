@@ -1,1 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>独自AI天気予報</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #f0f4f8; color: #1e293b; margin: 0; padding: 16px; }
+    .container { max-width: 800px; margin: 0 auto; }
+    header { background: #0f172a; color: white; padding: 20px; border-radius: 12px; margin-bottom: 16px; }
+    h1 { margin: 0 0 10px 0; font-size: 1.4rem; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    select { padding: 10px 14px; font-size: 1rem; border-radius: 8px; border: none; font-weight: bold; cursor: pointer; }
+    .meta { font-size: 0.85rem; color: #94a3b8; }
+    .card { background: white; border-radius: 12px; padding: 16px; margin-bottom: 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+    h2 { font-size: 1.1rem; margin-top: 0; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+    .hourly-scroll { display: flex; overflow-x: auto; gap: 10px; padding-bottom: 8px; }
+    .hour-box { min-width: 72px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 6px; text-align: center; }
+    .hour-time { font-weight: bold; font-size: 0.9rem; }
+    .hour-icon { font-size: 1.6rem; margin: 6px 0; }
+    .hour-temp { font-weight: bold; color: #ef4444; }
+    .hour-prob { font-size: 0.8rem; color: #0284c7; }
+    .hour-precip { font-size: 0.75rem; color: #64748b; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+    th, td { padding: 10px 6px; text-align: center; border-bottom: 1px solid #e2e8f0; }
+    .max-t { color: #ef4444; font-weight: bold; }
+    .min-t { color: #3b82f6; font-weight: bold; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>🤖 独自学習AI ピンポイント天気予報</h1>
+    <div class="controls">
+      <select id="locationSelect"></select>
+      <div class="meta" id="metaInfo">データ読み込み中...</div>
+    </div>
+  </header>
 
+  <div class="card">
+    <h2>⏱ 1時間ごとのAI独自予測（24時間）</h2>
+    <div class="hourly-scroll" id="hourlyContainer"></div>
+  </div>
+
+  <div class="card">
+    <h2>📅 週間天気予報（7日間）</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>日付</th>
+          <th>天気</th>
+          <th>最高 / 最低</th>
+          <th>降水確率</th>
+          <th>降水量</th>
+        </tr>
+      </thead>
+      <tbody id="dailyContainer"></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  let weatherData = null;
+
+  function getWeatherIcon(code) {
+    if (code === 0) return "☀️";
+    if (code <= 3) return "⛅";
+    if (code <= 48) return "☁️";
+    if (code <= 67 || (code >= 80 && code <= 82)) return "☔";
+    if (code <= 77 || (code >= 85 && code <= 86)) return "⛄";
+    if (code >= 95) return "⚡";
+    return "🌤️";
+  }
+
+  function renderLocation(key) {
+    const loc = weatherData.locations[key];
+    document.getElementById("metaInfo").textContent =
+      `最終更新: ${weatherData.updated_at}（AI学習データ: ${loc.trained_samples}時間分）`;
+
+    // 1時間ごとの描画
+    const hourlyEl = document.getElementById("hourlyContainer");
+    hourlyEl.innerHTML = loc.hourly.map(h => `
+      <div class="hour-box">
+        <div class="hour-time">${h.time}</div>
+        <div class="hour-icon">${getWeatherIcon(h.weather_code)}</div>
+        <div class="hour-temp">${h.temp}℃</div>
+        <div class="hour-prob">💧${h.prob}%</div>
+        <div class="hour-precip">${h.precip}mm</div>
+      </div>
+    `).join("");
+
+    // 週間天気の描画
+    const dailyEl = document.getElementById("dailyContainer");
+    dailyEl.innerHTML = loc.daily.map(d => `
+      <tr>
+        <td><strong>${d.date}</strong></td>
+        <td style="font-size:1.3rem;">${getWeatherIcon(d.weather_code)}</td>
+        <td><span class="max-t">${d.temp_max}℃</span> / <span class="min-t">${d.temp_min}℃</span></td>
+        <td style="color:#0284c7; font-weight:bold;">${d.prob_max}%</td>
+        <td>${d.precip_sum} mm</td>
+      </tr>
+    `).join("");
+  }
+
+  async function init() {
+    const res = await fetch("./weather_data.json?t=" + Date.now());
+    weatherData = await res.json();
+
+    const select = document.getElementById("locationSelect");
+    Object.keys(weatherData.locations).forEach(key => {
+      const opt = document.createElement("option");
+      opt.value = key;
+      opt.textContent = weatherData.locations[key].name;
+      select.appendChild(opt);
+    });
+
+    select.addEventListener("change", (e) => renderLocation(e.target.value));
+    renderLocation(select.value);
+  }
+
+  init();
+</script>
+</body>
+</html>
