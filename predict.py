@@ -31,6 +31,7 @@ FEATURE_NAMES_JA = {
 }
 
 os.makedirs("models", exist_ok=True)
+os.makedirs("data", exist_ok=True)
 JST = timezone(timedelta(hours=9))
 
 def get_rain_intensity(precip_mm):
@@ -61,7 +62,6 @@ def analyze_rain_schedule(hourly_output):
             "max_precip": 0.0
         }
 
-    # 連続する雨の時間帯（区間）を抽出
     periods = []
     start_t = None
     prev_t = None
@@ -94,20 +94,22 @@ def analyze_rain_schedule(hourly_output):
     }
 
 def fetch_weather_data(lat, lon):
+    # API上限の過去92日分（約3ヶ月）を取得して初期学習量を最大化
     url = (
         f"https://api.open-meteo.com/v1/forecast?"
         f"latitude={lat}&longitude={lon}"
         f"&hourly=temperature_2m,relative_humidity_2m,dew_point_2m,precipitation_probability,precipitation,pressure_msl,cloud_cover,wind_speed_10m,wind_direction_10m,weather_code"
         f"&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max"
-        f"&past_days=60&forecast_days=7&timezone=Asia%2FTokyo"
+        f"&past_days=92&forecast_days=7&timezone=Asia%2FTokyo"
     )
     res = requests.get(url, timeout=30)
     res.raise_for_status()
     return res.json()
 
-def generate_ai_reasoning_logs(future_df, temp_model, precip_model, features, mae_temp, mae_precip, rain_summary):
+def generate_ai_reasoning_logs(future_df, temp_model, precip_model, features, mae_temp, mae_precip, rain_summary, total_samples):
     logs = []
-    logs.append(f"【学習完了】過去60日分の気象データを再学習しました（気温誤差: ±{mae_temp:.2f}℃ / 降水量誤差: ±{mae_precip:.2f}mm）。")
+    days_count = round(total_samples / 24, 1)
+    logs.append(f"【蓄積学習完了】累計 {total_samples}時間分（約{days_count}日分）の気象データを学習しました（気温誤差: ±{mae_temp:.2f}℃ / 降水量誤差: ±{mae_precip:.2f}mm）。")
 
     importances = precip_model.feature_importances_
     top_indices = np.argsort(importances)[::-1][:3]
@@ -141,8 +143,20 @@ def train_and_predict(loc_key, loc_info):
     hourly["humidity_diff_3h"] = hourly["relative_humidity_2m"].diff(3).fillna(0)
 
     now_str = datetime.now(JST).strftime("%Y-%m-%dT%H:00")
-    past_df = hourly[hourly["time"] < now_str].dropna().copy()
+    new_past_df = hourly[hourly["time"] < now_str].dropna().copy()
     future_df = hourly[hourly["time"] >= now_str].head(24).copy()
+
+    # --- 過去の蓄積データ（CSV）と結合して永続学習する ---
+    history_path = f"data/{loc_key}_history.csv"
+    if os.path.exists(history_path):
+        old_past_df = pd.read_csv(history_path)
+        past_df = pd.concat([old_past_df, new_past_df]).drop_duplicates(subset=["time"], keep="last")
+        past_df = past_df.sort_values("time").reset_index(drop=True)
+    else:
+        past_df = new_past_df
+
+    # 蓄積データをCSVに保存（最大2年分=17520時間まで保持）
+    past_df.tail(17520).to_csv(history_path, index=False)
 
     features = [
         "hour", "month", "relative_humidity_2m", "dew_point_2m",
@@ -154,11 +168,11 @@ def train_and_predict(loc_key, loc_info):
     train_df = past_df.iloc[:split_idx]
     val_df = past_df.iloc[split_idx:]
 
-    temp_model = RandomForestRegressor(n_estimators=80, max_depth=10, random_state=42)
+    temp_model = RandomForestRegressor(n_estimators=100, max_depth=12, random_state=42)
     temp_model.fit(train_df[features], train_df["temperature_2m"])
     mae_temp = mean_absolute_error(val_df["temperature_2m"], temp_model.predict(val_df[features]))
 
-    precip_model = RandomForestRegressor(n_estimators=80, max_depth=10, random_state=42)
+    precip_model = RandomForestRegressor(n_estimators=100, max_depth=12, random_state=42)
     precip_model.fit(train_df[features], train_df["precipitation"])
     mae_precip = mean_absolute_error(val_df["precipitation"], precip_model.predict(val_df[features]))
 
@@ -177,7 +191,6 @@ def train_and_predict(loc_key, loc_info):
         pred_temp = round((ai_temps[idx] * 0.4 + row["temperature_2m"] * 0.6), 1)
         pred_precip = round(max(0.0, (ai_precips[idx] * 0.5 + row["precipitation"] * 0.5)), 1)
         
-        # 極小のノイズ（0.1mm未満）は0に丸める
         if pred_precip < 0.1 and row["precipitation"] == 0:
             pred_precip = 0.0
 
@@ -202,7 +215,7 @@ def train_and_predict(loc_key, loc_info):
         })
 
     rain_summary = analyze_rain_schedule(hourly_output)
-    ai_logs = generate_ai_reasoning_logs(future_df, temp_model, precip_model, features, mae_temp, mae_precip, rain_summary)
+    ai_logs = generate_ai_reasoning_logs(future_df, temp_model, precip_model, features, mae_temp, mae_precip, rain_summary, len(past_df))
 
     daily = pd.DataFrame(data["daily"])
     daily_output = []
