@@ -14,6 +14,8 @@
     .meta { font-size: 0.85rem; color: #94a3b8; }
     .card { background: white; border-radius: 12px; padding: 16px; margin-bottom: 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
     h2 { font-size: 1.1rem; margin-top: 0; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+    .log-box { background: #0f172a; color: #e2e8f0; font-family: monospace; font-size: 0.88rem; padding: 14px; border-radius: 8px; line-height: 1.6; }
+    .log-item { margin-bottom: 6px; padding-left: 8px; border-left: 3px solid #38bdf8; }
     .hourly-scroll { display: flex; overflow-x: auto; gap: 10px; padding-bottom: 8px; }
     .hour-box { min-width: 72px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 6px; text-align: center; }
     .hour-time { font-weight: bold; font-size: 0.9rem; }
@@ -36,6 +38,11 @@
       <div class="meta" id="metaInfo">データ読み込み中...</div>
     </div>
   </header>
+
+  <div class="card">
+    <h2>🧠 AIの学習・予測判断ログ（そう予測した理由）</h2>
+    <div class="log-box" id="aiLogContainer">ログを読み込み中...</div>
+  </div>
 
   <div class="card">
     <h2>⏱ 1時間ごとのAI独自予測（24時間）</h2>
@@ -76,6 +83,14 @@
     const loc = weatherData.locations[key];
     document.getElementById("metaInfo").textContent =
       `最終更新: ${weatherData.updated_at}（AI学習データ: ${loc.trained_samples}時間分）`;
+
+    // AIの判断理由ログの描画
+    const logEl = document.getElementById("aiLogContainer");
+    if (loc.ai_logs && loc.ai_logs.length > 0) {
+      logEl.innerHTML = loc.ai_logs.map(log => `<div class="log-item">${log}</div>`).join("");
+    } else {
+      logEl.innerHTML = `<div class="log-item">最新のAI再学習ログを待機中です...</div>`;
+    }
 
     // 1時間ごとの描画
     const hourlyEl = document.getElementById("hourlyContainer");
