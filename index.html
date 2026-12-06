@@ -14,15 +14,26 @@
     .meta { font-size: 0.85rem; color: #94a3b8; }
     .card { background: white; border-radius: 12px; padding: 16px; margin-bottom: 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
     h2 { font-size: 1.1rem; margin-top: 0; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+    
+    /* 雨の降り始め・止む時間バナー */
+    .rain-banner { border-radius: 10px; padding: 14px 16px; margin-bottom: 16px; border-left: 6px solid #0284c7; background: #e0f2fe; }
+    .rain-banner.clear { border-left-color: #10b981; background: #ecfdf5; }
+    .rain-headline { font-size: 1.1rem; font-weight: bold; margin-bottom: 4px; color: #0f172a; }
+    .rain-detail { font-size: 0.92rem; color: #334155; }
+
     .log-box { background: #0f172a; color: #e2e8f0; font-family: monospace; font-size: 0.88rem; padding: 14px; border-radius: 8px; line-height: 1.6; }
     .log-item { margin-bottom: 6px; padding-left: 8px; border-left: 3px solid #38bdf8; }
+    
     .hourly-scroll { display: flex; overflow-x: auto; gap: 10px; padding-bottom: 8px; }
-    .hour-box { min-width: 72px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 6px; text-align: center; }
+    .hour-box { min-width: 84px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 6px; text-align: center; }
+    .hour-box.rainy { background: #f0f9ff; border-color: #7dd3fc; }
     .hour-time { font-weight: bold; font-size: 0.9rem; }
     .hour-icon { font-size: 1.6rem; margin: 6px 0; }
     .hour-temp { font-weight: bold; color: #ef4444; }
-    .hour-prob { font-size: 0.8rem; color: #0284c7; }
-    .hour-precip { font-size: 0.75rem; color: #64748b; }
+    .hour-prob { font-size: 0.8rem; color: #0284c7; margin-top: 2px; }
+    .hour-precip { font-size: 0.78rem; color: #475569; font-weight: bold; }
+    .rain-badge { display: inline-block; margin-top: 5px; padding: 2px 6px; font-size: 0.7rem; border-radius: 4px; color: white; font-weight: bold; }
+
     table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
     th, td { padding: 10px 6px; text-align: center; border-bottom: 1px solid #e2e8f0; }
     .max-t { color: #ef4444; font-weight: bold; }
@@ -39,13 +50,14 @@
     </div>
   </header>
 
-  <div class="card">
-    <h2>🧠 AIの学習・予測判断ログ（そう予測した理由）</h2>
-    <div class="log-box" id="aiLogContainer">ログを読み込み中...</div>
+  <!-- 雨の降り始め・止む時間と強さのサマリー -->
+  <div class="rain-banner" id="rainBanner">
+    <div class="rain-headline" id="rainHeadline">雨の予測を解析中...</div>
+    <div class="rain-detail" id="rainDetail"></div>
   </div>
 
   <div class="card">
-    <h2>⏱ 1時間ごとのAI独自予測（24時間）</h2>
+    <h2>⏱ 1時間ごとのAI独自予測（降り始め・止む時間・雨の強さ）</h2>
     <div class="hourly-scroll" id="hourlyContainer"></div>
   </div>
 
@@ -63,6 +75,11 @@
       </thead>
       <tbody id="dailyContainer"></tbody>
     </table>
+  </div>
+
+  <div class="card">
+    <h2>🧠 AIの学習・予測判断ログ（そう予測した理由）</h2>
+    <div class="log-box" id="aiLogContainer">ログを読み込み中...</div>
   </div>
 </div>
 
@@ -84,25 +101,38 @@
     document.getElementById("metaInfo").textContent =
       `最終更新: ${weatherData.updated_at}（AI学習データ: ${loc.trained_samples}時間分）`;
 
-    // AIの判断理由ログの描画
-    const logEl = document.getElementById("aiLogContainer");
-    if (loc.ai_logs && loc.ai_logs.length > 0) {
-      logEl.innerHTML = loc.ai_logs.map(log => `<div class="log-item">${log}</div>`).join("");
-    } else {
-      logEl.innerHTML = `<div class="log-item">最新のAI再学習ログを待機中です...</div>`;
+    // 雨のサマリーバナーの描画
+    const bannerEl = document.getElementById("rainBanner");
+    const headlineEl = document.getElementById("rainHeadline");
+    const detailEl = document.getElementById("rainDetail");
+    if (loc.rain_summary) {
+      headlineEl.textContent = loc.rain_summary.headline;
+      detailEl.textContent = loc.rain_summary.detail;
+      if (loc.rain_summary.has_rain) {
+        bannerEl.classList.remove("clear");
+      } else {
+        bannerEl.classList.add("clear");
+      }
     }
 
     // 1時間ごとの描画
     const hourlyEl = document.getElementById("hourlyContainer");
-    hourlyEl.innerHTML = loc.hourly.map(h => `
-      <div class="hour-box">
-        <div class="hour-time">${h.time}</div>
-        <div class="hour-icon">${getWeatherIcon(h.weather_code)}</div>
-        <div class="hour-temp">${h.temp}℃</div>
-        <div class="hour-prob">💧${h.prob}%</div>
-        <div class="hour-precip">${h.precip}mm</div>
-      </div>
-    `).join("");
+    hourlyEl.innerHTML = loc.hourly.map(h => {
+      const isRainy = h.precip > 0 || h.prob >= 60;
+      const badgeHtml = h.precip > 0
+        ? `<div class="rain-badge" style="background:${h.rain_color};">${h.rain_level}</div>`
+        : `<div class="rain-badge" style="background:#cbd5e1; color:#475569;">雨なし</div>`;
+      return `
+        <div class="hour-box ${isRainy ? 'rainy' : ''}">
+          <div class="hour-time">${h.time}</div>
+          <div class="hour-icon">${getWeatherIcon(h.weather_code)}</div>
+          <div class="hour-temp">${h.temp}℃</div>
+          <div class="hour-prob">💧${h.prob}%</div>
+          <div class="hour-precip">${h.precip}mm</div>
+          ${badgeHtml}
+        </div>
+      `;
+    }).join("");
 
     // 週間天気の描画
     const dailyEl = document.getElementById("dailyContainer");
@@ -115,6 +145,12 @@
         <td>${d.precip_sum} mm</td>
       </tr>
     `).join("");
+
+    // AIの判断理由ログの描画
+    const logEl = document.getElementById("aiLogContainer");
+    if (loc.ai_logs && loc.ai_logs.length > 0) {
+      logEl.innerHTML = loc.ai_logs.map(log => `<div class="log-item">${log}</div>`).join("");
+    }
   }
 
   async function init() {
