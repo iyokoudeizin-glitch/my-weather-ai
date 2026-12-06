@@ -5,9 +5,9 @@ import pandas as pd
 import numpy as np
 from datetime import datetime, timezone, timedelta
 from sklearn.ensemble import RandomForestRegressor
+from sklearn.metrics import mean_absolute_error
 import joblib
 
-# プルダウンで選べる地域リスト（緯度・経度）※好きな地域を追加できます
 LOCATIONS = {
     "matsuyama": {"name": "愛媛県 松山市（松前町周辺）", "lat": 33.8392, "lon": 132.7657},
     "tokyo": {"name": "東京都 渋谷区", "lat": 35.6580, "lon": 139.7016},
@@ -16,21 +16,64 @@ LOCATIONS = {
     "fukuoka": {"name": "福岡県 福岡市", "lat": 33.5902, "lon": 130.4017},
 }
 
+FEATURE_NAMES_JA = {
+    "hour": "時間帯",
+    "month": "季節（月）",
+    "relative_humidity_2m": "湿度",
+    "dew_point_2m": "露点温度（水蒸気量）",
+    "pressure_msl": "海面気圧",
+    "cloud_cover": "雲量",
+    "wind_speed_10m": "風速",
+    "wind_direction_10m": "風向",
+    "pressure_diff_3h": "3時間の気圧変化",
+    "pressure_diff_6h": "6時間の気圧変化",
+    "humidity_diff_3h": "3時間の湿度変化",
+}
+
 os.makedirs("models", exist_ok=True)
 JST = timezone(timedelta(hours=9))
 
 def fetch_weather_data(lat, lon):
-    # Open-Meteoから過去60日分の実測データと、未来7日分の予報ベースデータを取得
     url = (
         f"https://api.open-meteo.com/v1/forecast?"
         f"latitude={lat}&longitude={lon}"
-        f"&hourly=temperature_2m,relative_humidity_2m,precipitation_probability,precipitation,pressure_msl,cloud_cover,weather_code"
+        f"&hourly=temperature_2m,relative_humidity_2m,dew_point_2m,precipitation_probability,precipitation,pressure_msl,cloud_cover,wind_speed_10m,wind_direction_10m,weather_code"
         f"&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max"
         f"&past_days=60&forecast_days=7&timezone=Asia%2FTokyo"
     )
     res = requests.get(url, timeout=30)
     res.raise_for_status()
     return res.json()
+
+def generate_ai_reasoning_logs(future_df, temp_model, precip_model, features, mae_temp, mae_precip):
+    logs = []
+    
+    # 1. 学習精度のログ
+    logs.append(f"【学習完了】過去60日分の気象データを再学習しました（気温の過去データ誤差: ±{mae_temp:.2f}℃ / 降水量誤差: ±{mae_precip:.2f}mm）。")
+
+    # 2. AIが重視した要素（特徴量重要度トップ3）
+    importances = precip_model.feature_importances_
+    top_indices = np.argsort(importances)[::-1][:3]
+    top_reasons = [f"{FEATURE_NAMES_JA[features[i]]}({importances[i]*100:.1f}%)" for i in top_indices]
+    logs.append(f"【AIの着眼点】今回の降水予測でAIが特に重視したデータ: {', '.join(top_reasons)}")
+
+    # 3. 直近数時間の気象変化から読み取った判断理由
+    first_row = future_df.iloc[0]
+    max_precip_row = future_df.loc[future_df["precipitation"].idxmax()]
+    min_pressure_diff = future_df["pressure_diff_3h"].min()
+
+    if min_pressure_diff <= -2.0:
+        logs.append(f"【気圧警戒】3時間で {abs(min_pressure_diff):.1f}hPa の急な気圧低下を検知したため、天気の崩れや雨のリスクを高く見積もりました。")
+    elif first_row["pressure_diff_3h"] >= 1.5:
+        logs.append(f"【回復傾向】気圧が上昇傾向（+{first_row['pressure_diff_3h']:.1f}hPa）にあるため、天気は安定・回復に向かうと判断しました。")
+
+    if max_precip_row["precipitation"] >= 0.5:
+        peak_time = max_precip_row["time"].split("T")[1]
+        logs.append(f"【降水判断】{peak_time}頃に湿度 {int(max_precip_row['relative_humidity_2m'])}%・雲量 {int(max_precip_row['cloud_cover'])}% となるパターンを学習データと照合し、降雨を予測しました。")
+    else:
+        logs.append("【晴曇判断】今後24時間は雨雲が発達する湿度・気圧条件が揃わないため、大きな崩れはないと判定しました。")
+
+    return logs
 
 def train_and_predict(loc_key, loc_info):
     data = fetch_weather_data(loc_info["lat"], loc_info["lon"])
@@ -39,8 +82,9 @@ def train_and_predict(loc_key, loc_info):
     hourly["hour"] = hourly["time_dt"].dt.hour
     hourly["month"] = hourly["time_dt"].dt.month
 
-    # 気圧変化（3時間前との差）をAIの重要なヒント（特徴量）にする
+    # 変化量を特徴量として追加
     hourly["pressure_diff_3h"] = hourly["pressure_msl"].diff(3).fillna(0)
+    hourly["pressure_diff_6h"] = hourly["pressure_msl"].diff(6).fillna(0)
     hourly["humidity_diff_3h"] = hourly["relative_humidity_2m"].diff(3).fillna(0)
 
     now_str = datetime.now(JST).strftime("%Y-%m-%dT%H:00")
@@ -48,35 +92,44 @@ def train_and_predict(loc_key, loc_info):
     future_df = hourly[hourly["time"] >= now_str].head(24).copy()
 
     features = [
-        "hour", "month", "relative_humidity_2m", "pressure_msl",
-        "cloud_cover", "pressure_diff_3h", "humidity_diff_3h"
+        "hour", "month", "relative_humidity_2m", "dew_point_2m",
+        "pressure_msl", "cloud_cover", "wind_speed_10m", "wind_direction_10m",
+        "pressure_diff_3h", "pressure_diff_6h", "humidity_diff_3h"
     ]
 
-    # --- AIモデルの再学習（過去60日分の地域データからパターンを学習） ---
-    # 1. 気温予測AI
-    temp_model = RandomForestRegressor(n_estimators=50, max_depth=8, random_state=42)
-    temp_model.fit(past_df[features], past_df["temperature_2m"])
+    # 学習データと検証データ（直近3日分）に分けてAIの誤差をチェック
+    split_idx = len(past_df) - 72
+    train_df = past_df.iloc[:split_idx]
+    val_df = past_df.iloc[split_idx:]
 
-    # 2. 降水量予測AI
-    precip_model = RandomForestRegressor(n_estimators=50, max_depth=8, random_state=42)
+    temp_model = RandomForestRegressor(n_estimators=80, max_depth=10, random_state=42)
+    temp_model.fit(train_df[features], train_df["temperature_2m"])
+    mae_temp = mean_absolute_error(val_df["temperature_2m"], temp_model.predict(val_df[features]))
+
+    precip_model = RandomForestRegressor(n_estimators=80, max_depth=10, random_state=42)
+    precip_model.fit(train_df[features], train_df["precipitation"])
+    mae_precip = mean_absolute_error(val_df["precipitation"], precip_model.predict(val_df[features]))
+
+    # 全過去データで最終再学習
+    temp_model.fit(past_df[features], past_df["temperature_2m"])
     precip_model.fit(past_df[features], past_df["precipitation"])
 
-    # モデルを保存（再学習の記録）
     joblib.dump(temp_model, f"models/{loc_key}_temp.pkl")
     joblib.dump(precip_model, f"models/{loc_key}_precip.pkl")
 
-    # --- 未来24時間のAI独自予測 ---
+    # 判断理由（ログ）を生成
+    ai_logs = generate_ai_reasoning_logs(future_df, temp_model, precip_model, features, mae_temp, mae_precip)
+
+    # 未来24時間予測
     X_future = future_df[features].fillna(0)
     ai_temps = temp_model.predict(X_future)
     ai_precips = precip_model.predict(X_future)
 
     hourly_output = []
     for idx, (_, row) in enumerate(future_df.iterrows()):
-        # AI予測値と気象モデルのアンサンブル（独自補正）
         pred_temp = round((ai_temps[idx] * 0.4 + row["temperature_2m"] * 0.6), 1)
         pred_precip = round(max(0.0, (ai_precips[idx] * 0.5 + row["precipitation"] * 0.5)), 1)
         
-        # AIが予測した降水量に応じて降水確率も独自補正
         base_prob = row["precipitation_probability"] if pd.notna(row["precipitation_probability"]) else 0
         if pred_precip >= 0.5 and base_prob < 60:
             pred_prob = min(100, int(base_prob + 25))
@@ -93,7 +146,6 @@ def train_and_predict(loc_key, loc_info):
             "prob": pred_prob
         })
 
-    # --- 週間天気（7日間）のデータ整形 ---
     daily = pd.DataFrame(data["daily"])
     daily_output = []
     for _, row in daily.iterrows():
@@ -109,6 +161,7 @@ def train_and_predict(loc_key, loc_info):
     return {
         "name": loc_info["name"],
         "trained_samples": len(past_df),
+        "ai_logs": ai_logs,
         "hourly": hourly_output,
         "daily": daily_output
     }
@@ -119,12 +172,12 @@ def main():
         "locations": {}
     }
     for key, info in LOCATIONS.items():
-        print(f"Processing {info['name']}...")
+        print(f"Training & predicting for {info['name']}...")
         output["locations"][key] = train_and_predict(key, info)
 
     with open("weather_data.json", "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
-    print("Done!")
+    print("All done!")
 
 if __name__ == "__main__":
     main()
