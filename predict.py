@@ -33,6 +33,66 @@ FEATURE_NAMES_JA = {
 os.makedirs("models", exist_ok=True)
 JST = timezone(timedelta(hours=9))
 
+def get_rain_intensity(precip_mm):
+    """降水量(mm/h)から雨の強さと傘の目安を判定"""
+    if precip_mm <= 0.0:
+        return {"level": "なし", "advice": "傘は不要です", "color": "#64748b"}
+    elif precip_mm < 1.0:
+        return {"level": "霧雨・パラパラ", "advice": "折りたたみ傘があると安心", "color": "#0ea5e9"}
+    elif precip_mm < 3.0:
+        return {"level": "小雨（シトシト）", "advice": "傘が必要です", "color": "#0284c7"}
+    elif precip_mm < 10.0:
+        return {"level": "やや強い雨（本降り）", "advice": "しっかりした傘が必要・足元注意", "color": "#2563eb"}
+    elif precip_mm < 20.0:
+        return {"level": "強い雨（ザーザー）", "advice": "濡れやすい強い雨・視界注意", "color": "#d97706"}
+    else:
+        return {"level": "激しい雨（土砂降り）", "advice": "外出注意・道路の冠水に警戒", "color": "#dc2626"}
+
+def analyze_rain_schedule(hourly_output):
+    """24時間予測から、雨が降る時間帯（開始〜終了）とピークの強さを解析"""
+    rain_hours = [h for h in hourly_output if h["precip"] > 0.0 or h["prob"] >= 60]
+    
+    if not rain_hours:
+        return {
+            "has_rain": False,
+            "headline": "☀️ 今後24時間、雨の心配はありません",
+            "detail": "傘を持たずに出かけられます。",
+            "peak_level": "なし",
+            "max_precip": 0.0
+        }
+
+    # 連続する雨の時間帯（区間）を抽出
+    periods = []
+    start_t = None
+    prev_t = None
+    max_p = 0.0
+
+    for h in hourly_output:
+        is_rainy = (h["precip"] > 0.0 or h["prob"] >= 60)
+        if is_rainy:
+            if start_t is None:
+                start_t = h["time"]
+            prev_t = h["time"]
+            if h["precip"] > max_p:
+                max_p = h["precip"]
+        else:
+            if start_t is not None:
+                periods.append(f"{start_t}頃 〜 {prev_t}過ぎ")
+                start_t = None
+    if start_t is not None:
+        periods.append(f"{start_t}頃 〜 24時間後以降も継続")
+
+    intensity = get_rain_intensity(max_p if max_p > 0 else 0.5)
+    period_str = " / ".join(periods)
+
+    return {
+        "has_rain": True,
+        "headline": f"☔ 降雨予測：{period_str}",
+        "detail": f"ピーク時の強さ：【{intensity['level']}】（最大 {max_p}mm/h）— {intensity['advice']}",
+        "peak_level": intensity["level"],
+        "max_precip": max_p
+    }
+
 def fetch_weather_data(lat, lon):
     url = (
         f"https://api.open-meteo.com/v1/forecast?"
@@ -45,33 +105,27 @@ def fetch_weather_data(lat, lon):
     res.raise_for_status()
     return res.json()
 
-def generate_ai_reasoning_logs(future_df, temp_model, precip_model, features, mae_temp, mae_precip):
+def generate_ai_reasoning_logs(future_df, temp_model, precip_model, features, mae_temp, mae_precip, rain_summary):
     logs = []
-    
-    # 1. 学習精度のログ
-    logs.append(f"【学習完了】過去60日分の気象データを再学習しました（気温の過去データ誤差: ±{mae_temp:.2f}℃ / 降水量誤差: ±{mae_precip:.2f}mm）。")
+    logs.append(f"【学習完了】過去60日分の気象データを再学習しました（気温誤差: ±{mae_temp:.2f}℃ / 降水量誤差: ±{mae_precip:.2f}mm）。")
 
-    # 2. AIが重視した要素（特徴量重要度トップ3）
     importances = precip_model.feature_importances_
     top_indices = np.argsort(importances)[::-1][:3]
     top_reasons = [f"{FEATURE_NAMES_JA[features[i]]}({importances[i]*100:.1f}%)" for i in top_indices]
     logs.append(f"【AIの着眼点】今回の降水予測でAIが特に重視したデータ: {', '.join(top_reasons)}")
 
-    # 3. 直近数時間の気象変化から読み取った判断理由
     first_row = future_df.iloc[0]
-    max_precip_row = future_df.loc[future_df["precipitation"].idxmax()]
     min_pressure_diff = future_df["pressure_diff_3h"].min()
 
     if min_pressure_diff <= -2.0:
-        logs.append(f"【気圧警戒】3時間で {abs(min_pressure_diff):.1f}hPa の急な気圧低下を検知したため、天気の崩れや雨のリスクを高く見積もりました。")
+        logs.append(f"【気圧警戒】3時間で {abs(min_pressure_diff):.1f}hPa の急な気圧低下を検知したため、雨のリスクを高く見積もりました。")
     elif first_row["pressure_diff_3h"] >= 1.5:
         logs.append(f"【回復傾向】気圧が上昇傾向（+{first_row['pressure_diff_3h']:.1f}hPa）にあるため、天気は安定・回復に向かうと判断しました。")
 
-    if max_precip_row["precipitation"] >= 0.5:
-        peak_time = max_precip_row["time"].split("T")[1]
-        logs.append(f"【降水判断】{peak_time}頃に湿度 {int(max_precip_row['relative_humidity_2m'])}%・雲量 {int(max_precip_row['cloud_cover'])}% となるパターンを学習データと照合し、降雨を予測しました。")
+    if rain_summary["has_rain"]:
+        logs.append(f"【降雨タイムライン解析】{rain_summary['headline']}（{rain_summary['detail']}）")
     else:
-        logs.append("【晴曇判断】今後24時間は雨雲が発達する湿度・気圧条件が揃わないため、大きな崩れはないと判定しました。")
+        logs.append("【晴曇判断】今後24時間は雨雲が発達する湿度・気圧条件が揃わないため、雨は降らないと判定しました。")
 
     return logs
 
@@ -82,7 +136,6 @@ def train_and_predict(loc_key, loc_info):
     hourly["hour"] = hourly["time_dt"].dt.hour
     hourly["month"] = hourly["time_dt"].dt.month
 
-    # 変化量を特徴量として追加
     hourly["pressure_diff_3h"] = hourly["pressure_msl"].diff(3).fillna(0)
     hourly["pressure_diff_6h"] = hourly["pressure_msl"].diff(6).fillna(0)
     hourly["humidity_diff_3h"] = hourly["relative_humidity_2m"].diff(3).fillna(0)
@@ -97,7 +150,6 @@ def train_and_predict(loc_key, loc_info):
         "pressure_diff_3h", "pressure_diff_6h", "humidity_diff_3h"
     ]
 
-    # 学習データと検証データ（直近3日分）に分けてAIの誤差をチェック
     split_idx = len(past_df) - 72
     train_df = past_df.iloc[:split_idx]
     val_df = past_df.iloc[split_idx:]
@@ -110,17 +162,12 @@ def train_and_predict(loc_key, loc_info):
     precip_model.fit(train_df[features], train_df["precipitation"])
     mae_precip = mean_absolute_error(val_df["precipitation"], precip_model.predict(val_df[features]))
 
-    # 全過去データで最終再学習
     temp_model.fit(past_df[features], past_df["temperature_2m"])
     precip_model.fit(past_df[features], past_df["precipitation"])
 
     joblib.dump(temp_model, f"models/{loc_key}_temp.pkl")
     joblib.dump(precip_model, f"models/{loc_key}_precip.pkl")
 
-    # 判断理由（ログ）を生成
-    ai_logs = generate_ai_reasoning_logs(future_df, temp_model, precip_model, features, mae_temp, mae_precip)
-
-    # 未来24時間予測
     X_future = future_df[features].fillna(0)
     ai_temps = temp_model.predict(X_future)
     ai_precips = precip_model.predict(X_future)
@@ -130,6 +177,10 @@ def train_and_predict(loc_key, loc_info):
         pred_temp = round((ai_temps[idx] * 0.4 + row["temperature_2m"] * 0.6), 1)
         pred_precip = round(max(0.0, (ai_precips[idx] * 0.5 + row["precipitation"] * 0.5)), 1)
         
+        # 極小のノイズ（0.1mm未満）は0に丸める
+        if pred_precip < 0.1 and row["precipitation"] == 0:
+            pred_precip = 0.0
+
         base_prob = row["precipitation_probability"] if pd.notna(row["precipitation_probability"]) else 0
         if pred_precip >= 0.5 and base_prob < 60:
             pred_prob = min(100, int(base_prob + 25))
@@ -138,13 +189,20 @@ def train_and_predict(loc_key, loc_info):
         else:
             pred_prob = int(base_prob)
 
+        intensity = get_rain_intensity(pred_precip)
+
         hourly_output.append({
             "time": row["time"].split("T")[1],
             "weather_code": int(row["weather_code"]),
             "temp": pred_temp,
             "precip": pred_precip,
-            "prob": pred_prob
+            "prob": pred_prob,
+            "rain_level": intensity["level"],
+            "rain_color": intensity["color"]
         })
+
+    rain_summary = analyze_rain_schedule(hourly_output)
+    ai_logs = generate_ai_reasoning_logs(future_df, temp_model, precip_model, features, mae_temp, mae_precip, rain_summary)
 
     daily = pd.DataFrame(data["daily"])
     daily_output = []
@@ -161,6 +219,7 @@ def train_and_predict(loc_key, loc_info):
     return {
         "name": loc_info["name"],
         "trained_samples": len(past_df),
+        "rain_summary": rain_summary,
         "ai_logs": ai_logs,
         "hourly": hourly_output,
         "daily": daily_output
