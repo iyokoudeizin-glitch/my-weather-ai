@@ -2,9 +2,8 @@ name: Auto Train and Update Weather AI
 
 on:
   schedule:
-    # 毎時0分に自動実行（完全無料・サーバー負荷も安全）
     - cron: '0 * * * *'
-  workflow_dispatch: # 手動で今すぐ実行したい時のボタンを有効化
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -22,7 +21,9 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests pandas numpy scikit-learn joblib
 
       - name: Run AI Training & Prediction
         run: python predict.py
