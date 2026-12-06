@@ -1,37 +1,28 @@
 {
-  "updated_at": "2026年12月06日 21:52",
+  "updated_at": "2026年12月06日 22:45",
   "locations": {
     "matsuyama": {
       "name": "愛媛県 松山市（松前町周辺）",
-      "trained_samples": 1461,
+      "trained_samples": 2230,
       "rain_summary": {
         "has_rain": true,
-        "headline": "☔ 降雨予測：21:00頃 〜 09:00過ぎ / 12:00頃 〜 24時間後以降も継続",
-        "detail": "ピーク時の強さ：【やや強い雨（本降り）】（最大 5.6mm/h）— しっかりした傘が必要・足元注意",
+        "headline": "☔ 降雨予測：22:00頃 〜 09:00過ぎ / 12:00頃 〜 24時間後以降も継続",
+        "detail": "ピーク時の強さ：【やや強い雨（本降り）】（最大 5.0mm/h）— しっかりした傘が必要・足元注意",
         "peak_level": "やや強い雨（本降り）",
-        "max_precip": 5.6
+        "max_precip": 5.0
       },
       "ai_logs": [
-        "【学習完了】過去60日分の気象データを再学習しました（気温誤差: ±0.87℃ / 降水量誤差: ±0.85mm）。",
-        "【AIの着眼点】今回の降水予測でAIが特に重視したデータ: 雲量(34.4%), 湿度(23.1%), 3時間の気圧変化(7.9%)",
+        "【蓄積学習完了】累計 2230時間分（約92.9日分）の気象データを学習しました（気温誤差: ±0.86℃ / 降水量誤差: ±0.82mm）。",
+        "【AIの着眼点】今回の降水予測でAIが特に重視したデータ: 雲量(35.6%), 湿度(18.3%), 3時間の気圧変化(7.7%)",
         "【気圧警戒】3時間で 2.3hPa の急な気圧低下を検知したため、雨のリスクを高く見積もりました。",
-        "【降雨タイムライン解析】☔ 降雨予測：21:00頃 〜 09:00過ぎ / 12:00頃 〜 24時間後以降も継続（ピーク時の強さ：【やや強い雨（本降り）】（最大 5.6mm/h）— しっかりした傘が必要・足元注意）"
+        "【降雨タイムライン解析】☔ 降雨予測：22:00頃 〜 09:00過ぎ / 12:00頃 〜 24時間後以降も継続（ピーク時の強さ：【やや強い雨（本降り）】（最大 5.0mm/h）— しっかりした傘が必要・足元注意）"
       ],
       "hourly": [
-        {
-          "time": "21:00",
-          "weather_code": 3,
-          "temp": 18.1,
-          "precip": 0.9,
-          "prob": 100,
-          "rain_level": "霧雨・パラパラ",
-          "rain_color": "#0ea5e9"
-        },
         {
           "time": "22:00",
           "weather_code": 51,
           "temp": 18.2,
-          "precip": 3.3,
+          "precip": 3.0,
           "prob": 98,
           "rain_level": "やや強い雨（本降り）",
           "rain_color": "#2563eb"
@@ -39,8 +30,8 @@
         {
           "time": "23:00",
           "weather_code": 61,
-          "temp": 17.7,
-          "precip": 5.6,
+          "temp": 17.8,
+          "precip": 4.5,
           "prob": 94,
           "rain_level": "やや強い雨（本降り）",
           "rain_color": "#2563eb"
@@ -48,8 +39,8 @@
         {
           "time": "00:00",
           "weather_code": 63,
-          "temp": 17.4,
-          "precip": 5.1,
+          "temp": 17.5,
+          "precip": 5.0,
           "prob": 90,
           "rain_level": "やや強い雨（本降り）",
           "rain_color": "#2563eb"
@@ -66,8 +57,8 @@
         {
           "time": "02:00",
           "weather_code": 61,
-          "temp": 17.4,
-          "precip": 3.3,
+          "temp": 17.3,
+          "precip": 3.4,
           "prob": 79,
           "rain_level": "やや強い雨（本降り）",
           "rain_color": "#2563eb"
@@ -76,7 +67,7 @@
           "time": "03:00",
           "weather_code": 55,
           "temp": 17.6,
-          "precip": 2.0,
+          "precip": 1.9,
           "prob": 73,
           "rain_level": "小雨（シトシト）",
           "rain_color": "#0284c7"
@@ -85,7 +76,7 @@
           "time": "04:00",
           "weather_code": 53,
           "temp": 17.3,
-          "precip": 1.2,
+          "precip": 1.1,
           "prob": 67,
           "rain_level": "小雨（シトシト）",
           "rain_color": "#0284c7"
@@ -93,17 +84,17 @@
         {
           "time": "05:00",
           "weather_code": 53,
-          "temp": 17.3,
-          "precip": 0.9,
+          "temp": 17.4,
+          "precip": 1.1,
           "prob": 60,
-          "rain_level": "霧雨・パラパラ",
-          "rain_color": "#0ea5e9"
+          "rain_level": "小雨（シトシト）",
+          "rain_color": "#0284c7"
         },
         {
           "time": "06:00",
           "weather_code": 3,
-          "temp": 17.6,
-          "precip": 0.8,
+          "temp": 17.7,
+          "precip": 0.6,
           "prob": 76,
           "rain_level": "霧雨・パラパラ",
           "rain_color": "#0ea5e9"
@@ -111,7 +102,7 @@
         {
           "time": "07:00",
           "weather_code": 3,
-          "temp": 17.7,
+          "temp": 17.8,
           "precip": 0.7,
           "prob": 63,
           "rain_level": "霧雨・パラパラ",
@@ -121,8 +112,8 @@
           "time": "08:00",
           "weather_code": 2,
           "temp": 17.6,
-          "precip": 0.2,
-          "prob": 23,
+          "precip": 0.7,
+          "prob": 48,
           "rain_level": "霧雨・パラパラ",
           "rain_color": "#0ea5e9"
         },
@@ -130,7 +121,7 @@
           "time": "09:00",
           "weather_code": 2,
           "temp": 18.4,
-          "precip": 0.4,
+          "precip": 0.2,
           "prob": 12,
           "rain_level": "霧雨・パラパラ",
           "rain_color": "#0ea5e9"
@@ -138,7 +129,7 @@
         {
           "time": "10:00",
           "weather_code": 1,
-          "temp": 19.0,
+          "temp": 19.1,
           "precip": 0.0,
           "prob": 7,
           "rain_level": "なし",
@@ -147,7 +138,7 @@
         {
           "time": "11:00",
           "weather_code": 1,
-          "temp": 20.2,
+          "temp": 20.1,
           "precip": 0.0,
           "prob": 5,
           "rain_level": "なし",
@@ -165,8 +156,8 @@
         {
           "time": "13:00",
           "weather_code": 2,
-          "temp": 20.5,
-          "precip": 0.2,
+          "temp": 20.4,
+          "precip": 0.1,
           "prob": 17,
           "rain_level": "霧雨・パラパラ",
           "rain_color": "#0ea5e9"
@@ -174,8 +165,8 @@
         {
           "time": "14:00",
           "weather_code": 1,
-          "temp": 20.3,
-          "precip": 0.3,
+          "temp": 20.2,
+          "precip": 0.2,
           "prob": 29,
           "rain_level": "霧雨・パラパラ",
           "rain_color": "#0ea5e9"
@@ -193,7 +184,7 @@
           "time": "16:00",
           "weather_code": 2,
           "temp": 19.7,
-          "precip": 0.2,
+          "precip": 0.3,
           "prob": 57,
           "rain_level": "霧雨・パラパラ",
           "rain_color": "#0ea5e9"
@@ -201,7 +192,7 @@
         {
           "time": "17:00",
           "weather_code": 3,
-          "temp": 19.1,
+          "temp": 19.0,
           "precip": 1.2,
           "prob": 72,
           "rain_level": "小雨（シトシト）",
@@ -210,8 +201,8 @@
         {
           "time": "18:00",
           "weather_code": 2,
-          "temp": 18.8,
-          "precip": 0.4,
+          "temp": 18.7,
+          "precip": 0.5,
           "prob": 84,
           "rain_level": "霧雨・パラパラ",
           "rain_color": "#0ea5e9"
@@ -219,8 +210,8 @@
         {
           "time": "19:00",
           "weather_code": 2,
-          "temp": 18.8,
-          "precip": 0.4,
+          "temp": 18.7,
+          "precip": 0.5,
           "prob": 91,
           "rain_level": "霧雨・パラパラ",
           "rain_color": "#0ea5e9"
@@ -228,14 +219,279 @@
         {
           "time": "20:00",
           "weather_code": 53,
-          "temp": 18.6,
+          "temp": 18.5,
           "precip": 0.9,
           "prob": 96,
           "rain_level": "霧雨・パラパラ",
           "rain_color": "#0ea5e9"
+        },
+        {
+          "time": "21:00",
+          "weather_code": 61,
+          "temp": 18.4,
+          "precip": 1.1,
+          "prob": 96,
+          "rain_level": "小雨（シトシト）",
+          "rain_color": "#0284c7"
         }
       ],
       "daily": [
+        {
+          "date": "09/05",
+          "weather_code": 3,
+          "temp_max": 27.4,
+          "temp_min": 22.0,
+          "precip_sum": 0.0,
+          "prob_max": 84
+        },
+        {
+          "date": "09/06",
+          "weather_code": 51,
+          "temp_max": 28.3,
+          "temp_min": 23.7,
+          "precip_sum": 0.1,
+          "prob_max": 50
+        },
+        {
+          "date": "09/07",
+          "weather_code": 55,
+          "temp_max": 27.9,
+          "temp_min": 24.0,
+          "precip_sum": 2.8,
+          "prob_max": 54
+        },
+        {
+          "date": "09/08",
+          "weather_code": 63,
+          "temp_max": 25.9,
+          "temp_min": 24.5,
+          "precip_sum": 27.9,
+          "prob_max": 100
+        },
+        {
+          "date": "09/09",
+          "weather_code": 65,
+          "temp_max": 25.5,
+          "temp_min": 23.5,
+          "precip_sum": 20.3,
+          "prob_max": 100
+        },
+        {
+          "date": "09/10",
+          "weather_code": 3,
+          "temp_max": 27.4,
+          "temp_min": 23.2,
+          "precip_sum": 0.0,
+          "prob_max": 59
+        },
+        {
+          "date": "09/11",
+          "weather_code": 61,
+          "temp_max": 27.8,
+          "temp_min": 22.6,
+          "precip_sum": 4.4,
+          "prob_max": 45
+        },
+        {
+          "date": "09/12",
+          "weather_code": 61,
+          "temp_max": 28.6,
+          "temp_min": 23.8,
+          "precip_sum": 2.6,
+          "prob_max": 92
+        },
+        {
+          "date": "09/13",
+          "weather_code": 53,
+          "temp_max": 29.5,
+          "temp_min": 24.1,
+          "precip_sum": 1.6,
+          "prob_max": 100
+        },
+        {
+          "date": "09/14",
+          "weather_code": 53,
+          "temp_max": 26.6,
+          "temp_min": 23.6,
+          "precip_sum": 2.8,
+          "prob_max": 100
+        },
+        {
+          "date": "09/15",
+          "weather_code": 63,
+          "temp_max": 26.6,
+          "temp_min": 23.4,
+          "precip_sum": 16.7,
+          "prob_max": 100
+        },
+        {
+          "date": "09/16",
+          "weather_code": 51,
+          "temp_max": 27.2,
+          "temp_min": 22.8,
+          "precip_sum": 0.6,
+          "prob_max": 73
+        },
+        {
+          "date": "09/17",
+          "weather_code": 3,
+          "temp_max": 30.6,
+          "temp_min": 22.5,
+          "precip_sum": 0.0,
+          "prob_max": 6
+        },
+        {
+          "date": "09/18",
+          "weather_code": 61,
+          "temp_max": 26.2,
+          "temp_min": 22.8,
+          "precip_sum": 5.7,
+          "prob_max": 100
+        },
+        {
+          "date": "09/19",
+          "weather_code": 2,
+          "temp_max": 29.6,
+          "temp_min": 22.9,
+          "precip_sum": 0.0,
+          "prob_max": 87
+        },
+        {
+          "date": "09/20",
+          "weather_code": 3,
+          "temp_max": 29.9,
+          "temp_min": 23.5,
+          "precip_sum": 0.0,
+          "prob_max": 2
+        },
+        {
+          "date": "09/21",
+          "weather_code": 2,
+          "temp_max": 26.5,
+          "temp_min": 21.7,
+          "precip_sum": 0.0,
+          "prob_max": 39
+        },
+        {
+          "date": "09/22",
+          "weather_code": 0,
+          "temp_max": 28.5,
+          "temp_min": 20.8,
+          "precip_sum": 0.0,
+          "prob_max": 0
+        },
+        {
+          "date": "09/23",
+          "weather_code": 1,
+          "temp_max": 27.0,
+          "temp_min": 20.0,
+          "precip_sum": 0.0,
+          "prob_max": 0
+        },
+        {
+          "date": "09/24",
+          "weather_code": 2,
+          "temp_max": 26.0,
+          "temp_min": 21.3,
+          "precip_sum": 0.0,
+          "prob_max": 0
+        },
+        {
+          "date": "09/25",
+          "weather_code": 3,
+          "temp_max": 27.6,
+          "temp_min": 20.7,
+          "precip_sum": 0.0,
+          "prob_max": 4
+        },
+        {
+          "date": "09/26",
+          "weather_code": 65,
+          "temp_max": 23.7,
+          "temp_min": 21.0,
+          "precip_sum": 50.1,
+          "prob_max": 100
+        },
+        {
+          "date": "09/27",
+          "weather_code": 65,
+          "temp_max": 23.6,
+          "temp_min": 21.2,
+          "precip_sum": 32.8,
+          "prob_max": 100
+        },
+        {
+          "date": "09/28",
+          "weather_code": 61,
+          "temp_max": 25.3,
+          "temp_min": 22.0,
+          "precip_sum": 22.4,
+          "prob_max": 100
+        },
+        {
+          "date": "09/29",
+          "weather_code": 63,
+          "temp_max": 22.4,
+          "temp_min": 20.8,
+          "precip_sum": 27.9,
+          "prob_max": 100
+        },
+        {
+          "date": "09/30",
+          "weather_code": 1,
+          "temp_max": 27.5,
+          "temp_min": 20.1,
+          "precip_sum": 0.0,
+          "prob_max": 0
+        },
+        {
+          "date": "10/01",
+          "weather_code": 1,
+          "temp_max": 26.1,
+          "temp_min": 18.7,
+          "precip_sum": 0.0,
+          "prob_max": 2
+        },
+        {
+          "date": "10/02",
+          "weather_code": 1,
+          "temp_max": 25.5,
+          "temp_min": 19.9,
+          "precip_sum": 0.0,
+          "prob_max": 2
+        },
+        {
+          "date": "10/03",
+          "weather_code": 2,
+          "temp_max": 24.7,
+          "temp_min": 17.5,
+          "precip_sum": 0.0,
+          "prob_max": 3
+        },
+        {
+          "date": "10/04",
+          "weather_code": 63,
+          "temp_max": 20.8,
+          "temp_min": 18.6,
+          "precip_sum": 13.2,
+          "prob_max": 100
+        },
+        {
+          "date": "10/05",
+          "weather_code": 61,
+          "temp_max": 22.5,
+          "temp_min": 18.7,
+          "precip_sum": 5.8,
+          "prob_max": 100
+        },
+        {
+          "date": "10/06",
+          "weather_code": 3,
+          "temp_max": 24.3,
+          "temp_min": 19.3,
+          "precip_sum": 0.0,
+          "prob_max": 12
+        },
         {
           "date": "10/07",
           "weather_code": 1,
@@ -776,35 +1032,26 @@
     },
     "tokyo": {
       "name": "東京都 渋谷区",
-      "trained_samples": 1461,
+      "trained_samples": 2230,
       "rain_summary": {
         "has_rain": true,
-        "headline": "☔ 降雨予測：21:00頃 〜 24時間後以降も継続",
+        "headline": "☔ 降雨予測：22:00頃 〜 24時間後以降も継続",
         "detail": "ピーク時の強さ：【小雨（シトシト）】（最大 1.0mm/h）— 傘が必要です",
         "peak_level": "小雨（シトシト）",
         "max_precip": 1.0
       },
       "ai_logs": [
-        "【学習完了】過去60日分の気象データを再学習しました（気温誤差: ±0.75℃ / 降水量誤差: ±0.08mm）。",
-        "【AIの着眼点】今回の降水予測でAIが特に重視したデータ: 湿度(26.2%), 風速(17.9%), 6時間の気圧変化(12.0%)",
+        "【蓄積学習完了】累計 2230時間分（約92.9日分）の気象データを学習しました（気温誤差: ±0.70℃ / 降水量誤差: ±0.09mm）。",
+        "【AIの着眼点】今回の降水予測でAIが特に重視したデータ: 風速(19.5%), 湿度(15.5%), 海面気圧(15.1%)",
         "【気圧警戒】3時間で 2.4hPa の急な気圧低下を検知したため、雨のリスクを高く見積もりました。",
-        "【降雨タイムライン解析】☔ 降雨予測：21:00頃 〜 24時間後以降も継続（ピーク時の強さ：【小雨（シトシト）】（最大 1.0mm/h）— 傘が必要です）"
+        "【降雨タイムライン解析】☔ 降雨予測：22:00頃 〜 24時間後以降も継続（ピーク時の強さ：【小雨（シトシト）】（最大 1.0mm/h）— 傘が必要です）"
       ],
       "hourly": [
-        {
-          "time": "21:00",
-          "weather_code": 3,
-          "temp": 12.6,
-          "precip": 0.1,
-          "prob": 16,
-          "rain_level": "霧雨・パラパラ",
-          "rain_color": "#0ea5e9"
-        },
         {
           "time": "22:00",
           "weather_code": 51,
           "temp": 12.4,
-          "precip": 0.6,
+          "precip": 0.9,
           "prob": 65,
           "rain_level": "霧雨・パラパラ",
           "rain_color": "#0ea5e9"
@@ -813,7 +1060,7 @@
           "time": "23:00",
           "weather_code": 51,
           "temp": 12.3,
-          "precip": 0.4,
+          "precip": 0.8,
           "prob": 71,
           "rain_level": "霧雨・パラパラ",
           "rain_color": "#0ea5e9"
@@ -822,7 +1069,7 @@
           "time": "00:00",
           "weather_code": 51,
           "temp": 12.4,
-          "precip": 0.1,
+          "precip": 0.7,
           "prob": 92,
           "rain_level": "霧雨・パラパラ",
           "rain_color": "#0ea5e9"
@@ -831,7 +1078,7 @@
           "time": "01:00",
           "weather_code": 51,
           "temp": 12.4,
-          "precip": 0.3,
+          "precip": 0.9,
           "prob": 95,
           "rain_level": "霧雨・パラパラ",
           "rain_color": "#0ea5e9"
@@ -839,8 +1086,8 @@
         {
           "time": "02:00",
           "weather_code": 3,
-          "temp": 12.5,
-          "precip": 0.3,
+          "temp": 12.4,
+          "precip": 0.5,
           "prob": 89,
           "rain_level": "霧雨・パラパラ",
           "rain_color": "#0ea5e9"
@@ -848,7 +1095,7 @@
         {
           "time": "03:00",
           "weather_code": 3,
-          "temp": 12.4,
+          "temp": 12.3,
           "precip": 0.6,
           "prob": 80,
           "rain_level": "霧雨・パラパラ",
@@ -866,17 +1113,17 @@
         {
           "time": "05:00",
           "weather_code": 53,
-          "temp": 12.2,
-          "precip": 1.0,
+          "temp": 12.1,
+          "precip": 0.7,
           "prob": 80,
-          "rain_level": "小雨（シトシト）",
-          "rain_color": "#0284c7"
+          "rain_level": "霧雨・パラパラ",
+          "rain_color": "#0ea5e9"
         },
         {
           "time": "06:00",
           "weather_code": 51,
           "temp": 11.9,
-          "precip": 0.7,
+          "precip": 0.6,
           "prob": 68,
           "rain_level": "霧雨・パラパラ",
           "rain_color": "#0ea5e9"
@@ -885,16 +1132,16 @@
           "time": "07:00",
           "weather_code": 55,
           "temp": 11.7,
-          "precip": 0.8,
+          "precip": 1.0,
           "prob": 59,
-          "rain_level": "霧雨・パラパラ",
-          "rain_color": "#0ea5e9"
+          "rain_level": "小雨（シトシト）",
+          "rain_color": "#0284c7"
         },
         {
           "time": "08:00",
           "weather_code": 51,
           "temp": 11.7,
-          "precip": 0.5,
+          "precip": 0.6,
           "prob": 52,
           "rain_level": "霧雨・パラパラ",
           "rain_color": "#0ea5e9"
@@ -903,16 +1150,16 @@
           "time": "09:00",
           "weather_code": 2,
           "temp": 12.0,
-          "precip": 0.3,
-          "prob": 22,
+          "precip": 0.5,
+          "prob": 47,
           "rain_level": "霧雨・パラパラ",
           "rain_color": "#0ea5e9"
         },
         {
           "time": "10:00",
           "weather_code": 2,
-          "temp": 12.3,
-          "precip": 0.3,
+          "temp": 12.2,
+          "precip": 0.4,
           "prob": 20,
           "rain_level": "霧雨・パラパラ",
           "rain_color": "#0ea5e9"
@@ -930,7 +1177,7 @@
           "time": "12:00",
           "weather_code": 3,
           "temp": 12.1,
-          "precip": 0.2,
+          "precip": 0.3,
           "prob": 20,
           "rain_level": "霧雨・パラパラ",
           "rain_color": "#0ea5e9"
@@ -939,7 +1186,7 @@
           "time": "13:00",
           "weather_code": 3,
           "temp": 12.0,
-          "precip": 0.2,
+          "precip": 0.3,
           "prob": 19,
           "rain_level": "霧雨・パラパラ",
           "rain_color": "#0ea5e9"
@@ -947,8 +1194,8 @@
         {
           "time": "14:00",
           "weather_code": 3,
-          "temp": 12.1,
-          "precip": 0.2,
+          "temp": 12.0,
+          "precip": 0.1,
           "prob": 17,
           "rain_level": "霧雨・パラパラ",
           "rain_color": "#0ea5e9"
@@ -957,7 +1204,7 @@
           "time": "15:00",
           "weather_code": 3,
           "temp": 12.1,
-          "precip": 0.2,
+          "precip": 0.1,
           "prob": 16,
           "rain_level": "霧雨・パラパラ",
           "rain_color": "#0ea5e9"
@@ -966,7 +1213,7 @@
           "time": "16:00",
           "weather_code": 3,
           "temp": 12.0,
-          "precip": 0.2,
+          "precip": 0.1,
           "prob": 16,
           "rain_level": "霧雨・パラパラ",
           "rain_color": "#0ea5e9"
@@ -975,7 +1222,7 @@
           "time": "17:00",
           "weather_code": 3,
           "temp": 11.9,
-          "precip": 0.3,
+          "precip": 0.1,
           "prob": 16,
           "rain_level": "霧雨・パラパラ",
           "rain_color": "#0ea5e9"
@@ -983,8 +1230,8 @@
         {
           "time": "18:00",
           "weather_code": 3,
-          "temp": 11.8,
-          "precip": 0.2,
+          "temp": 11.9,
+          "precip": 0.1,
           "prob": 18,
           "rain_level": "霧雨・パラパラ",
           "rain_color": "#0ea5e9"
@@ -993,7 +1240,7 @@
           "time": "19:00",
           "weather_code": 3,
           "temp": 11.8,
-          "precip": 0.2,
+          "precip": 0.1,
           "prob": 21,
           "rain_level": "霧雨・パラパラ",
           "rain_color": "#0ea5e9"
@@ -1002,13 +1249,278 @@
           "time": "20:00",
           "weather_code": 3,
           "temp": 11.7,
-          "precip": 0.2,
+          "precip": 0.1,
           "prob": 25,
+          "rain_level": "霧雨・パラパラ",
+          "rain_color": "#0ea5e9"
+        },
+        {
+          "time": "21:00",
+          "weather_code": 2,
+          "temp": 11.7,
+          "precip": 0.1,
+          "prob": 33,
           "rain_level": "霧雨・パラパラ",
           "rain_color": "#0ea5e9"
         }
       ],
       "daily": [
+        {
+          "date": "09/05",
+          "weather_code": 63,
+          "temp_max": 25.4,
+          "temp_min": 20.7,
+          "precip_sum": 14.6,
+          "prob_max": 100
+        },
+        {
+          "date": "09/06",
+          "weather_code": 63,
+          "temp_max": 22.6,
+          "temp_min": 19.4,
+          "precip_sum": 48.0,
+          "prob_max": 100
+        },
+        {
+          "date": "09/07",
+          "weather_code": 65,
+          "temp_max": 23.6,
+          "temp_min": 21.4,
+          "precip_sum": 102.7,
+          "prob_max": 100
+        },
+        {
+          "date": "09/08",
+          "weather_code": 63,
+          "temp_max": 28.9,
+          "temp_min": 22.6,
+          "precip_sum": 18.8,
+          "prob_max": 100
+        },
+        {
+          "date": "09/09",
+          "weather_code": 65,
+          "temp_max": 31.2,
+          "temp_min": 20.5,
+          "precip_sum": 29.1,
+          "prob_max": 100
+        },
+        {
+          "date": "09/10",
+          "weather_code": 63,
+          "temp_max": 20.5,
+          "temp_min": 18.0,
+          "precip_sum": 9.5,
+          "prob_max": 98
+        },
+        {
+          "date": "09/11",
+          "weather_code": 63,
+          "temp_max": 20.2,
+          "temp_min": 18.7,
+          "precip_sum": 31.3,
+          "prob_max": 100
+        },
+        {
+          "date": "09/12",
+          "weather_code": 63,
+          "temp_max": 24.9,
+          "temp_min": 19.8,
+          "precip_sum": 9.5,
+          "prob_max": 92
+        },
+        {
+          "date": "09/13",
+          "weather_code": 3,
+          "temp_max": 25.7,
+          "temp_min": 20.9,
+          "precip_sum": 0.0,
+          "prob_max": 51
+        },
+        {
+          "date": "09/14",
+          "weather_code": 51,
+          "temp_max": 31.5,
+          "temp_min": 23.4,
+          "precip_sum": 0.2,
+          "prob_max": 41
+        },
+        {
+          "date": "09/15",
+          "weather_code": 61,
+          "temp_max": 27.6,
+          "temp_min": 22.3,
+          "precip_sum": 5.5,
+          "prob_max": 99
+        },
+        {
+          "date": "09/16",
+          "weather_code": 63,
+          "temp_max": 22.3,
+          "temp_min": 19.7,
+          "precip_sum": 26.3,
+          "prob_max": 100
+        },
+        {
+          "date": "09/17",
+          "weather_code": 51,
+          "temp_max": 25.0,
+          "temp_min": 19.4,
+          "precip_sum": 1.1,
+          "prob_max": 100
+        },
+        {
+          "date": "09/18",
+          "weather_code": 3,
+          "temp_max": 22.9,
+          "temp_min": 19.4,
+          "precip_sum": 0.0,
+          "prob_max": 11
+        },
+        {
+          "date": "09/19",
+          "weather_code": 63,
+          "temp_max": 22.3,
+          "temp_min": 20.1,
+          "precip_sum": 4.8,
+          "prob_max": 90
+        },
+        {
+          "date": "09/20",
+          "weather_code": 65,
+          "temp_max": 23.0,
+          "temp_min": 21.7,
+          "precip_sum": 59.7,
+          "prob_max": 100
+        },
+        {
+          "date": "09/21",
+          "weather_code": 65,
+          "temp_max": 25.9,
+          "temp_min": 21.2,
+          "precip_sum": 174.8,
+          "prob_max": 100
+        },
+        {
+          "date": "09/22",
+          "weather_code": 2,
+          "temp_max": 30.7,
+          "temp_min": 23.0,
+          "precip_sum": 0.0,
+          "prob_max": 94
+        },
+        {
+          "date": "09/23",
+          "weather_code": 61,
+          "temp_max": 23.0,
+          "temp_min": 19.1,
+          "precip_sum": 9.6,
+          "prob_max": 100
+        },
+        {
+          "date": "09/24",
+          "weather_code": 3,
+          "temp_max": 28.7,
+          "temp_min": 19.4,
+          "precip_sum": 0.0,
+          "prob_max": 73
+        },
+        {
+          "date": "09/25",
+          "weather_code": 61,
+          "temp_max": 26.6,
+          "temp_min": 21.4,
+          "precip_sum": 3.8,
+          "prob_max": 96
+        },
+        {
+          "date": "09/26",
+          "weather_code": 65,
+          "temp_max": 22.1,
+          "temp_min": 18.1,
+          "precip_sum": 26.1,
+          "prob_max": 100
+        },
+        {
+          "date": "09/27",
+          "weather_code": 61,
+          "temp_max": 23.5,
+          "temp_min": 18.2,
+          "precip_sum": 5.7,
+          "prob_max": 100
+        },
+        {
+          "date": "09/28",
+          "weather_code": 63,
+          "temp_max": 24.7,
+          "temp_min": 20.8,
+          "precip_sum": 20.9,
+          "prob_max": 100
+        },
+        {
+          "date": "09/29",
+          "weather_code": 63,
+          "temp_max": 21.9,
+          "temp_min": 18.0,
+          "precip_sum": 39.8,
+          "prob_max": 100
+        },
+        {
+          "date": "09/30",
+          "weather_code": 63,
+          "temp_max": 21.0,
+          "temp_min": 17.8,
+          "precip_sum": 17.2,
+          "prob_max": 100
+        },
+        {
+          "date": "10/01",
+          "weather_code": 51,
+          "temp_max": 29.1,
+          "temp_min": 18.1,
+          "precip_sum": 0.3,
+          "prob_max": 55
+        },
+        {
+          "date": "10/02",
+          "weather_code": 51,
+          "temp_max": 22.2,
+          "temp_min": 18.5,
+          "precip_sum": 0.3,
+          "prob_max": 98
+        },
+        {
+          "date": "10/03",
+          "weather_code": 2,
+          "temp_max": 23.5,
+          "temp_min": 17.3,
+          "precip_sum": 0.0,
+          "prob_max": 4
+        },
+        {
+          "date": "10/04",
+          "weather_code": 2,
+          "temp_max": 22.7,
+          "temp_min": 15.8,
+          "precip_sum": 0.0,
+          "prob_max": 12
+        },
+        {
+          "date": "10/05",
+          "weather_code": 51,
+          "temp_max": 21.3,
+          "temp_min": 17.1,
+          "precip_sum": 0.1,
+          "prob_max": 78
+        },
+        {
+          "date": "10/06",
+          "weather_code": 3,
+          "temp_max": 26.1,
+          "temp_min": 19.5,
+          "precip_sum": 0.0,
+          "prob_max": 24
+        },
         {
           "date": "10/07",
           "weather_code": 3,
@@ -1549,35 +2061,26 @@
     },
     "osaka": {
       "name": "大阪府 大阪市",
-      "trained_samples": 1461,
+      "trained_samples": 2230,
       "rain_summary": {
         "has_rain": true,
-        "headline": "☔ 降雨予測：21:00頃 〜 01:00過ぎ / 03:00頃 〜 12:00過ぎ / 15:00頃 〜 15:00過ぎ / 18:00頃 〜 24時間後以降も継続",
-        "detail": "ピーク時の強さ：【小雨（シトシト）】（最大 2.2mm/h）— 傘が必要です",
+        "headline": "☔ 降雨予測：22:00頃 〜 01:00過ぎ / 03:00頃 〜 12:00過ぎ / 18:00頃 〜 24時間後以降も継続",
+        "detail": "ピーク時の強さ：【小雨（シトシト）】（最大 1.7mm/h）— 傘が必要です",
         "peak_level": "小雨（シトシト）",
-        "max_precip": 2.2
+        "max_precip": 1.7
       },
       "ai_logs": [
-        "【学習完了】過去60日分の気象データを再学習しました（気温誤差: ±0.61℃ / 降水量誤差: ±0.56mm）。",
-        "【AIの着眼点】今回の降水予測でAIが特に重視したデータ: 風速(24.8%), 湿度(14.9%), 露点温度（水蒸気量）(12.1%)",
+        "【蓄積学習完了】累計 2230時間分（約92.9日分）の気象データを学習しました（気温誤差: ±0.61℃ / 降水量誤差: ±0.64mm）。",
+        "【AIの着眼点】今回の降水予測でAIが特に重視したデータ: 風速(21.3%), 湿度(20.1%), 雲量(13.9%)",
         "【気圧警戒】3時間で 2.5hPa の急な気圧低下を検知したため、雨のリスクを高く見積もりました。",
-        "【降雨タイムライン解析】☔ 降雨予測：21:00頃 〜 01:00過ぎ / 03:00頃 〜 12:00過ぎ / 15:00頃 〜 15:00過ぎ / 18:00頃 〜 24時間後以降も継続（ピーク時の強さ：【小雨（シトシト）】（最大 2.2mm/h）— 傘が必要です）"
+        "【降雨タイムライン解析】☔ 降雨予測：22:00頃 〜 01:00過ぎ / 03:00頃 〜 12:00過ぎ / 18:00頃 〜 24時間後以降も継続（ピーク時の強さ：【小雨（シトシト）】（最大 1.7mm/h）— 傘が必要です）"
       ],
       "hourly": [
-        {
-          "time": "21:00",
-          "weather_code": 63,
-          "temp": 16.2,
-          "precip": 2.2,
-          "prob": 100,
-          "rain_level": "小雨（シトシト）",
-          "rain_color": "#0284c7"
-        },
         {
           "time": "22:00",
           "weather_code": 51,
           "temp": 16.2,
-          "precip": 1.1,
+          "precip": 1.3,
           "prob": 98,
           "rain_level": "小雨（シトシト）",
           "rain_color": "#0284c7"
@@ -1595,7 +2098,7 @@
           "time": "00:00",
           "weather_code": 3,
           "temp": 15.4,
-          "precip": 0.3,
+          "precip": 0.4,
           "prob": 88,
           "rain_level": "霧雨・パラパラ",
           "rain_color": "#0ea5e9"
@@ -1604,7 +2107,7 @@
           "time": "01:00",
           "weather_code": 2,
           "temp": 15.1,
-          "precip": 0.2,
+          "precip": 0.3,
           "prob": 81,
           "rain_level": "霧雨・パラパラ",
           "rain_color": "#0ea5e9"
@@ -1621,8 +2124,8 @@
         {
           "time": "03:00",
           "weather_code": 51,
-          "temp": 14.9,
-          "precip": 0.3,
+          "temp": 14.8,
+          "precip": 0.5,
           "prob": 63,
           "rain_level": "霧雨・パラパラ",
           "rain_color": "#0ea5e9"
@@ -1631,7 +2134,7 @@
           "time": "04:00",
           "weather_code": 61,
           "temp": 15.0,
-          "precip": 1.3,
+          "precip": 1.7,
           "prob": 81,
           "rain_level": "小雨（シトシト）",
           "rain_color": "#0284c7"
@@ -1639,8 +2142,8 @@
         {
           "time": "05:00",
           "weather_code": 61,
-          "temp": 15.0,
-          "precip": 1.2,
+          "temp": 14.9,
+          "precip": 1.4,
           "prob": 74,
           "rain_level": "小雨（シトシト）",
           "rain_color": "#0284c7"
@@ -1658,8 +2161,8 @@
           "time": "07:00",
           "weather_code": 51,
           "temp": 14.9,
-          "precip": 0.3,
-          "prob": 29,
+          "precip": 0.7,
+          "prob": 54,
           "rain_level": "霧雨・パラパラ",
           "rain_color": "#0ea5e9"
         },
@@ -1667,7 +2170,7 @@
           "time": "08:00",
           "weather_code": 51,
           "temp": 14.9,
-          "precip": 0.2,
+          "precip": 0.1,
           "prob": 14,
           "rain_level": "霧雨・パラパラ",
           "rain_color": "#0ea5e9"
@@ -1676,7 +2179,7 @@
           "time": "09:00",
           "weather_code": 1,
           "temp": 15.4,
-          "precip": 0.4,
+          "precip": 0.2,
           "prob": 4,
           "rain_level": "霧雨・パラパラ",
           "rain_color": "#0ea5e9"
@@ -1684,8 +2187,8 @@
         {
           "time": "10:00",
           "weather_code": 51,
-          "temp": 15.7,
-          "precip": 0.3,
+          "temp": 15.8,
+          "precip": 0.2,
           "prob": 0,
           "rain_level": "霧雨・パラパラ",
           "rain_color": "#0ea5e9"
@@ -1703,7 +2206,7 @@
           "time": "12:00",
           "weather_code": 1,
           "temp": 17.3,
-          "precip": 0.1,
+          "precip": 0.2,
           "prob": 0,
           "rain_level": "霧雨・パラパラ",
           "rain_color": "#0ea5e9"
@@ -1711,7 +2214,7 @@
         {
           "time": "13:00",
           "weather_code": 1,
-          "temp": 17.9,
+          "temp": 18.0,
           "precip": 0.0,
           "prob": 2,
           "rain_level": "なし",
@@ -1729,11 +2232,11 @@
         {
           "time": "15:00",
           "weather_code": 3,
-          "temp": 18.2,
-          "precip": 0.1,
+          "temp": 18.1,
+          "precip": 0.0,
           "prob": 12,
-          "rain_level": "霧雨・パラパラ",
-          "rain_color": "#0ea5e9"
+          "rain_level": "なし",
+          "rain_color": "#64748b"
         },
         {
           "time": "16:00",
@@ -1747,7 +2250,7 @@
         {
           "time": "17:00",
           "weather_code": 1,
-          "temp": 17.7,
+          "temp": 17.5,
           "precip": 0.0,
           "prob": 27,
           "rain_level": "なし",
@@ -1757,7 +2260,7 @@
           "time": "18:00",
           "weather_code": 2,
           "temp": 17.2,
-          "precip": 0.2,
+          "precip": 0.4,
           "prob": 57,
           "rain_level": "霧雨・パラパラ",
           "rain_color": "#0ea5e9"
@@ -1774,14 +2277,279 @@
         {
           "time": "20:00",
           "weather_code": 51,
-          "temp": 16.3,
-          "precip": 0.9,
+          "temp": 16.4,
+          "precip": 0.7,
           "prob": 83,
+          "rain_level": "霧雨・パラパラ",
+          "rain_color": "#0ea5e9"
+        },
+        {
+          "time": "21:00",
+          "weather_code": 53,
+          "temp": 16.2,
+          "precip": 0.7,
+          "prob": 92,
           "rain_level": "霧雨・パラパラ",
           "rain_color": "#0ea5e9"
         }
       ],
       "daily": [
+        {
+          "date": "09/05",
+          "weather_code": 55,
+          "temp_max": 29.5,
+          "temp_min": 21.7,
+          "precip_sum": 1.3,
+          "prob_max": 98
+        },
+        {
+          "date": "09/06",
+          "weather_code": 61,
+          "temp_max": 27.4,
+          "temp_min": 22.6,
+          "precip_sum": 3.7,
+          "prob_max": 88
+        },
+        {
+          "date": "09/07",
+          "weather_code": 53,
+          "temp_max": 26.6,
+          "temp_min": 22.9,
+          "precip_sum": 2.0,
+          "prob_max": 92
+        },
+        {
+          "date": "09/08",
+          "weather_code": 65,
+          "temp_max": 26.2,
+          "temp_min": 23.8,
+          "precip_sum": 33.2,
+          "prob_max": 100
+        },
+        {
+          "date": "09/09",
+          "weather_code": 63,
+          "temp_max": 26.0,
+          "temp_min": 22.1,
+          "precip_sum": 7.4,
+          "prob_max": 100
+        },
+        {
+          "date": "09/10",
+          "weather_code": 63,
+          "temp_max": 25.9,
+          "temp_min": 21.1,
+          "precip_sum": 8.1,
+          "prob_max": 85
+        },
+        {
+          "date": "09/11",
+          "weather_code": 65,
+          "temp_max": 26.3,
+          "temp_min": 21.4,
+          "precip_sum": 23.6,
+          "prob_max": 98
+        },
+        {
+          "date": "09/12",
+          "weather_code": 2,
+          "temp_max": 30.6,
+          "temp_min": 22.6,
+          "precip_sum": 0.0,
+          "prob_max": 14
+        },
+        {
+          "date": "09/13",
+          "weather_code": 51,
+          "temp_max": 29.5,
+          "temp_min": 23.4,
+          "precip_sum": 0.5,
+          "prob_max": 76
+        },
+        {
+          "date": "09/14",
+          "weather_code": 61,
+          "temp_max": 28.6,
+          "temp_min": 23.0,
+          "precip_sum": 2.7,
+          "prob_max": 91
+        },
+        {
+          "date": "09/15",
+          "weather_code": 51,
+          "temp_max": 26.6,
+          "temp_min": 22.2,
+          "precip_sum": 1.6,
+          "prob_max": 96
+        },
+        {
+          "date": "09/16",
+          "weather_code": 63,
+          "temp_max": 22.9,
+          "temp_min": 21.3,
+          "precip_sum": 16.7,
+          "prob_max": 100
+        },
+        {
+          "date": "09/17",
+          "weather_code": 2,
+          "temp_max": 28.3,
+          "temp_min": 20.9,
+          "precip_sum": 0.0,
+          "prob_max": 35
+        },
+        {
+          "date": "09/18",
+          "weather_code": 3,
+          "temp_max": 27.9,
+          "temp_min": 22.1,
+          "precip_sum": 0.0,
+          "prob_max": 44
+        },
+        {
+          "date": "09/19",
+          "weather_code": 51,
+          "temp_max": 30.2,
+          "temp_min": 22.3,
+          "precip_sum": 0.1,
+          "prob_max": 43
+        },
+        {
+          "date": "09/20",
+          "weather_code": 3,
+          "temp_max": 28.1,
+          "temp_min": 22.3,
+          "precip_sum": 0.0,
+          "prob_max": 55
+        },
+        {
+          "date": "09/21",
+          "weather_code": 51,
+          "temp_max": 26.5,
+          "temp_min": 22.4,
+          "precip_sum": 0.7,
+          "prob_max": 65
+        },
+        {
+          "date": "09/22",
+          "weather_code": 2,
+          "temp_max": 28.2,
+          "temp_min": 20.3,
+          "precip_sum": 0.0,
+          "prob_max": 0
+        },
+        {
+          "date": "09/23",
+          "weather_code": 51,
+          "temp_max": 28.6,
+          "temp_min": 19.7,
+          "precip_sum": 0.1,
+          "prob_max": 41
+        },
+        {
+          "date": "09/24",
+          "weather_code": 3,
+          "temp_max": 28.1,
+          "temp_min": 20.7,
+          "precip_sum": 0.0,
+          "prob_max": 2
+        },
+        {
+          "date": "09/25",
+          "weather_code": 3,
+          "temp_max": 27.7,
+          "temp_min": 18.8,
+          "precip_sum": 0.0,
+          "prob_max": 2
+        },
+        {
+          "date": "09/26",
+          "weather_code": 61,
+          "temp_max": 22.3,
+          "temp_min": 20.7,
+          "precip_sum": 13.9,
+          "prob_max": 100
+        },
+        {
+          "date": "09/27",
+          "weather_code": 63,
+          "temp_max": 23.1,
+          "temp_min": 20.9,
+          "precip_sum": 13.7,
+          "prob_max": 100
+        },
+        {
+          "date": "09/28",
+          "weather_code": 65,
+          "temp_max": 25.0,
+          "temp_min": 21.3,
+          "precip_sum": 66.8,
+          "prob_max": 100
+        },
+        {
+          "date": "09/29",
+          "weather_code": 63,
+          "temp_max": 21.8,
+          "temp_min": 18.7,
+          "precip_sum": 54.7,
+          "prob_max": 100
+        },
+        {
+          "date": "09/30",
+          "weather_code": 2,
+          "temp_max": 27.0,
+          "temp_min": 18.7,
+          "precip_sum": 0.0,
+          "prob_max": 57
+        },
+        {
+          "date": "10/01",
+          "weather_code": 1,
+          "temp_max": 28.2,
+          "temp_min": 17.4,
+          "precip_sum": 0.0,
+          "prob_max": 0
+        },
+        {
+          "date": "10/02",
+          "weather_code": 1,
+          "temp_max": 25.4,
+          "temp_min": 17.4,
+          "precip_sum": 0.0,
+          "prob_max": 0
+        },
+        {
+          "date": "10/03",
+          "weather_code": 1,
+          "temp_max": 25.4,
+          "temp_min": 15.5,
+          "precip_sum": 0.0,
+          "prob_max": 0
+        },
+        {
+          "date": "10/04",
+          "weather_code": 63,
+          "temp_max": 19.9,
+          "temp_min": 17.9,
+          "precip_sum": 17.5,
+          "prob_max": 100
+        },
+        {
+          "date": "10/05",
+          "weather_code": 63,
+          "temp_max": 19.6,
+          "temp_min": 18.1,
+          "precip_sum": 13.6,
+          "prob_max": 96
+        },
+        {
+          "date": "10/06",
+          "weather_code": 3,
+          "temp_max": 24.7,
+          "temp_min": 18.4,
+          "precip_sum": 0.0,
+          "prob_max": 39
+        },
         {
           "date": "10/07",
           "weather_code": 1,
@@ -2322,33 +3090,24 @@
     },
     "sapporo": {
       "name": "北海道 札幌市",
-      "trained_samples": 1461,
+      "trained_samples": 2230,
       "rain_summary": {
         "has_rain": true,
-        "headline": "☔ 降雨予測：21:00頃 〜 04:00過ぎ / 16:00頃 〜 24時間後以降も継続",
+        "headline": "☔ 降雨予測：22:00頃 〜 03:00過ぎ / 16:00頃 〜 24時間後以降も継続",
         "detail": "ピーク時の強さ：【霧雨・パラパラ】（最大 0.2mm/h）— 折りたたみ傘があると安心",
         "peak_level": "霧雨・パラパラ",
         "max_precip": 0.2
       },
       "ai_logs": [
-        "【学習完了】過去60日分の気象データを再学習しました（気温誤差: ±0.24℃ / 降水量誤差: ±0.10mm）。",
-        "【AIの着眼点】今回の降水予測でAIが特に重視したデータ: 6時間の気圧変化(28.9%), 雲量(16.2%), 海面気圧(14.3%)",
-        "【降雨タイムライン解析】☔ 降雨予測：21:00頃 〜 04:00過ぎ / 16:00頃 〜 24時間後以降も継続（ピーク時の強さ：【霧雨・パラパラ】（最大 0.2mm/h）— 折りたたみ傘があると安心）"
+        "【蓄積学習完了】累計 2230時間分（約92.9日分）の気象データを学習しました（気温誤差: ±0.22℃ / 降水量誤差: ±0.10mm）。",
+        "【AIの着眼点】今回の降水予測でAIが特に重視したデータ: 6時間の気圧変化(23.3%), 海面気圧(14.1%), 3時間の湿度変化(13.5%)",
+        "【降雨タイムライン解析】☔ 降雨予測：22:00頃 〜 03:00過ぎ / 16:00頃 〜 24時間後以降も継続（ピーク時の強さ：【霧雨・パラパラ】（最大 0.2mm/h）— 折りたたみ傘があると安心）"
       ],
       "hourly": [
         {
-          "time": "21:00",
-          "weather_code": 85,
-          "temp": -0.3,
-          "precip": 0.1,
-          "prob": 80,
-          "rain_level": "霧雨・パラパラ",
-          "rain_color": "#0ea5e9"
-        },
-        {
           "time": "22:00",
           "weather_code": 85,
-          "temp": -0.7,
+          "temp": -0.6,
           "precip": 0.1,
           "prob": 78,
           "rain_level": "霧雨・パラパラ",
@@ -2357,7 +3116,7 @@
         {
           "time": "23:00",
           "weather_code": 85,
-          "temp": -1.7,
+          "temp": -1.6,
           "precip": 0.1,
           "prob": 69,
           "rain_level": "霧雨・パラパラ",
@@ -2375,7 +3134,7 @@
         {
           "time": "01:00",
           "weather_code": 85,
-          "temp": -1.0,
+          "temp": -0.9,
           "precip": 0.2,
           "prob": 63,
           "rain_level": "霧雨・パラパラ",
@@ -2384,7 +3143,7 @@
         {
           "time": "02:00",
           "weather_code": 85,
-          "temp": 0.3,
+          "temp": 0.2,
           "precip": 0.1,
           "prob": 66,
           "rain_level": "霧雨・パラパラ",
@@ -2403,10 +3162,10 @@
           "time": "04:00",
           "weather_code": 3,
           "temp": -0.4,
-          "precip": 0.1,
-          "prob": 64,
-          "rain_level": "霧雨・パラパラ",
-          "rain_color": "#0ea5e9"
+          "precip": 0.0,
+          "prob": 49,
+          "rain_level": "なし",
+          "rain_color": "#64748b"
         },
         {
           "time": "05:00",
@@ -2429,7 +3188,7 @@
         {
           "time": "07:00",
           "weather_code": 3,
-          "temp": -3.0,
+          "temp": -2.9,
           "precip": 0.0,
           "prob": 33,
           "rain_level": "なし",
@@ -2438,7 +3197,7 @@
         {
           "time": "08:00",
           "weather_code": 3,
-          "temp": -3.1,
+          "temp": -3.0,
           "precip": 0.0,
           "prob": 27,
           "rain_level": "なし",
@@ -2465,7 +3224,7 @@
         {
           "time": "11:00",
           "weather_code": 2,
-          "temp": -1.7,
+          "temp": -1.6,
           "precip": 0.0,
           "prob": 14,
           "rain_level": "なし",
@@ -2474,7 +3233,7 @@
         {
           "time": "12:00",
           "weather_code": 3,
-          "temp": -1.3,
+          "temp": -1.4,
           "precip": 0.0,
           "prob": 6,
           "rain_level": "なし",
@@ -2519,7 +3278,7 @@
         {
           "time": "17:00",
           "weather_code": 3,
-          "temp": -3.4,
+          "temp": -3.5,
           "precip": 0.1,
           "prob": 18,
           "rain_level": "霧雨・パラパラ",
@@ -2537,7 +3296,7 @@
         {
           "time": "19:00",
           "weather_code": 3,
-          "temp": -2.6,
+          "temp": -2.7,
           "precip": 0.1,
           "prob": 44,
           "rain_level": "霧雨・パラパラ",
@@ -2546,14 +3305,279 @@
         {
           "time": "20:00",
           "weather_code": 71,
-          "temp": -2.7,
+          "temp": -2.8,
           "precip": 0.1,
           "prob": 62,
+          "rain_level": "霧雨・パラパラ",
+          "rain_color": "#0ea5e9"
+        },
+        {
+          "time": "21:00",
+          "weather_code": 71,
+          "temp": -3.0,
+          "precip": 0.1,
+          "prob": 76,
           "rain_level": "霧雨・パラパラ",
           "rain_color": "#0ea5e9"
         }
       ],
       "daily": [
+        {
+          "date": "09/05",
+          "weather_code": 1,
+          "temp_max": 22.1,
+          "temp_min": 12.0,
+          "precip_sum": 0.0,
+          "prob_max": 0
+        },
+        {
+          "date": "09/06",
+          "weather_code": 45,
+          "temp_max": 24.5,
+          "temp_min": 11.0,
+          "precip_sum": 0.0,
+          "prob_max": 0
+        },
+        {
+          "date": "09/07",
+          "weather_code": 53,
+          "temp_max": 22.3,
+          "temp_min": 16.0,
+          "precip_sum": 1.6,
+          "prob_max": 100
+        },
+        {
+          "date": "09/08",
+          "weather_code": 81,
+          "temp_max": 25.2,
+          "temp_min": 16.2,
+          "precip_sum": 10.5,
+          "prob_max": 100
+        },
+        {
+          "date": "09/09",
+          "weather_code": 51,
+          "temp_max": 20.7,
+          "temp_min": 14.0,
+          "precip_sum": 0.7,
+          "prob_max": 94
+        },
+        {
+          "date": "09/10",
+          "weather_code": 45,
+          "temp_max": 22.6,
+          "temp_min": 8.9,
+          "precip_sum": 0.0,
+          "prob_max": 16
+        },
+        {
+          "date": "09/11",
+          "weather_code": 45,
+          "temp_max": 24.1,
+          "temp_min": 12.2,
+          "precip_sum": 0.0,
+          "prob_max": 0
+        },
+        {
+          "date": "09/12",
+          "weather_code": 51,
+          "temp_max": 24.7,
+          "temp_min": 10.5,
+          "precip_sum": 0.6,
+          "prob_max": 96
+        },
+        {
+          "date": "09/13",
+          "weather_code": 45,
+          "temp_max": 24.5,
+          "temp_min": 12.6,
+          "precip_sum": 0.0,
+          "prob_max": 6
+        },
+        {
+          "date": "09/14",
+          "weather_code": 51,
+          "temp_max": 24.2,
+          "temp_min": 16.2,
+          "precip_sum": 1.4,
+          "prob_max": 78
+        },
+        {
+          "date": "09/15",
+          "weather_code": 3,
+          "temp_max": 21.0,
+          "temp_min": 11.6,
+          "precip_sum": 0.0,
+          "prob_max": 2
+        },
+        {
+          "date": "09/16",
+          "weather_code": 45,
+          "temp_max": 22.8,
+          "temp_min": 8.9,
+          "precip_sum": 0.0,
+          "prob_max": 22
+        },
+        {
+          "date": "09/17",
+          "weather_code": 45,
+          "temp_max": 24.7,
+          "temp_min": 11.1,
+          "precip_sum": 0.0,
+          "prob_max": 0
+        },
+        {
+          "date": "09/18",
+          "weather_code": 45,
+          "temp_max": 24.0,
+          "temp_min": 11.2,
+          "precip_sum": 0.0,
+          "prob_max": 0
+        },
+        {
+          "date": "09/19",
+          "weather_code": 51,
+          "temp_max": 22.0,
+          "temp_min": 12.5,
+          "precip_sum": 0.1,
+          "prob_max": 22
+        },
+        {
+          "date": "09/20",
+          "weather_code": 51,
+          "temp_max": 23.5,
+          "temp_min": 17.5,
+          "precip_sum": 0.9,
+          "prob_max": 100
+        },
+        {
+          "date": "09/21",
+          "weather_code": 45,
+          "temp_max": 24.9,
+          "temp_min": 16.6,
+          "precip_sum": 0.0,
+          "prob_max": 51
+        },
+        {
+          "date": "09/22",
+          "weather_code": 51,
+          "temp_max": 22.4,
+          "temp_min": 15.7,
+          "precip_sum": 0.4,
+          "prob_max": 65
+        },
+        {
+          "date": "09/23",
+          "weather_code": 45,
+          "temp_max": 23.4,
+          "temp_min": 10.0,
+          "precip_sum": 0.0,
+          "prob_max": 0
+        },
+        {
+          "date": "09/24",
+          "weather_code": 81,
+          "temp_max": 23.2,
+          "temp_min": 10.7,
+          "precip_sum": 8.1,
+          "prob_max": 100
+        },
+        {
+          "date": "09/25",
+          "weather_code": 3,
+          "temp_max": 19.2,
+          "temp_min": 9.5,
+          "precip_sum": 0.0,
+          "prob_max": 18
+        },
+        {
+          "date": "09/26",
+          "weather_code": 3,
+          "temp_max": 20.5,
+          "temp_min": 7.8,
+          "precip_sum": 0.0,
+          "prob_max": 14
+        },
+        {
+          "date": "09/27",
+          "weather_code": 81,
+          "temp_max": 20.8,
+          "temp_min": 13.3,
+          "precip_sum": 7.3,
+          "prob_max": 94
+        },
+        {
+          "date": "09/28",
+          "weather_code": 95,
+          "temp_max": 20.9,
+          "temp_min": 16.5,
+          "precip_sum": 8.9,
+          "prob_max": 100
+        },
+        {
+          "date": "09/29",
+          "weather_code": 51,
+          "temp_max": 18.2,
+          "temp_min": 13.7,
+          "precip_sum": 3.0,
+          "prob_max": 100
+        },
+        {
+          "date": "09/30",
+          "weather_code": 51,
+          "temp_max": 20.0,
+          "temp_min": 11.7,
+          "precip_sum": 0.9,
+          "prob_max": 75
+        },
+        {
+          "date": "10/01",
+          "weather_code": 81,
+          "temp_max": 19.5,
+          "temp_min": 11.7,
+          "precip_sum": 7.2,
+          "prob_max": 100
+        },
+        {
+          "date": "10/02",
+          "weather_code": 51,
+          "temp_max": 14.7,
+          "temp_min": 10.1,
+          "precip_sum": 2.4,
+          "prob_max": 100
+        },
+        {
+          "date": "10/03",
+          "weather_code": 51,
+          "temp_max": 15.0,
+          "temp_min": 7.0,
+          "precip_sum": 1.4,
+          "prob_max": 100
+        },
+        {
+          "date": "10/04",
+          "weather_code": 3,
+          "temp_max": 16.6,
+          "temp_min": 4.4,
+          "precip_sum": 0.0,
+          "prob_max": 8
+        },
+        {
+          "date": "10/05",
+          "weather_code": 80,
+          "temp_max": 17.8,
+          "temp_min": 8.2,
+          "precip_sum": 10.1,
+          "prob_max": 100
+        },
+        {
+          "date": "10/06",
+          "weather_code": 80,
+          "temp_max": 20.5,
+          "temp_min": 12.3,
+          "precip_sum": 2.7,
+          "prob_max": 100
+        },
         {
           "date": "10/07",
           "weather_code": 1,
@@ -3094,35 +4118,26 @@
     },
     "fukuoka": {
       "name": "福岡県 福岡市",
-      "trained_samples": 1461,
+      "trained_samples": 2230,
       "rain_summary": {
         "has_rain": true,
-        "headline": "☔ 降雨予測：21:00頃 〜 24時間後以降も継続",
-        "detail": "ピーク時の強さ：【やや強い雨（本降り）】（最大 7.7mm/h）— しっかりした傘が必要・足元注意",
+        "headline": "☔ 降雨予測：22:00頃 〜 24時間後以降も継続",
+        "detail": "ピーク時の強さ：【やや強い雨（本降り）】（最大 7.8mm/h）— しっかりした傘が必要・足元注意",
         "peak_level": "やや強い雨（本降り）",
-        "max_precip": 7.7
+        "max_precip": 7.8
       },
       "ai_logs": [
-        "【学習完了】過去60日分の気象データを再学習しました（気温誤差: ±0.47℃ / 降水量誤差: ±1.85mm）。",
-        "【AIの着眼点】今回の降水予測でAIが特に重視したデータ: 湿度(39.9%), 露点温度（水蒸気量）(9.4%), 風向(8.6%)",
+        "【蓄積学習完了】累計 2230時間分（約92.9日分）の気象データを学習しました（気温誤差: ±0.56℃ / 降水量誤差: ±1.92mm）。",
+        "【AIの着眼点】今回の降水予測でAIが特に重視したデータ: 湿度(37.2%), 露点温度（水蒸気量）(9.6%), 風速(9.3%)",
         "【気圧警戒】3時間で 3.0hPa の急な気圧低下を検知したため、雨のリスクを高く見積もりました。",
-        "【降雨タイムライン解析】☔ 降雨予測：21:00頃 〜 24時間後以降も継続（ピーク時の強さ：【やや強い雨（本降り）】（最大 7.7mm/h）— しっかりした傘が必要・足元注意）"
+        "【降雨タイムライン解析】☔ 降雨予測：22:00頃 〜 24時間後以降も継続（ピーク時の強さ：【やや強い雨（本降り）】（最大 7.8mm/h）— しっかりした傘が必要・足元注意）"
       ],
       "hourly": [
-        {
-          "time": "21:00",
-          "weather_code": 55,
-          "temp": 17.8,
-          "precip": 2.4,
-          "prob": 92,
-          "rain_level": "小雨（シトシト）",
-          "rain_color": "#0284c7"
-        },
         {
           "time": "22:00",
           "weather_code": 53,
           "temp": 17.6,
-          "precip": 2.7,
+          "precip": 2.2,
           "prob": 84,
           "rain_level": "小雨（シトシト）",
           "rain_color": "#0284c7"
@@ -3131,16 +4146,16 @@
           "time": "23:00",
           "weather_code": 53,
           "temp": 17.6,
-          "precip": 1.3,
+          "precip": 0.7,
           "prob": 74,
-          "rain_level": "小雨（シトシト）",
-          "rain_color": "#0284c7"
+          "rain_level": "霧雨・パラパラ",
+          "rain_color": "#0ea5e9"
         },
         {
           "time": "00:00",
           "weather_code": 51,
           "temp": 18.0,
-          "precip": 3.2,
+          "precip": 3.5,
           "prob": 67,
           "rain_level": "やや強い雨（本降り）",
           "rain_color": "#2563eb"
@@ -3148,8 +4163,8 @@
         {
           "time": "01:00",
           "weather_code": 51,
-          "temp": 17.9,
-          "precip": 2.1,
+          "temp": 17.8,
+          "precip": 1.7,
           "prob": 65,
           "rain_level": "小雨（シトシト）",
           "rain_color": "#0284c7"
@@ -3157,8 +4172,8 @@
         {
           "time": "02:00",
           "weather_code": 2,
-          "temp": 17.8,
-          "precip": 3.3,
+          "temp": 17.9,
+          "precip": 3.6,
           "prob": 65,
           "rain_level": "やや強い雨（本降り）",
           "rain_color": "#2563eb"
@@ -3167,7 +4182,7 @@
           "time": "03:00",
           "weather_code": 2,
           "temp": 17.8,
-          "precip": 3.2,
+          "precip": 3.5,
           "prob": 65,
           "rain_level": "やや強い雨（本降り）",
           "rain_color": "#2563eb"
@@ -3175,8 +4190,8 @@
         {
           "time": "04:00",
           "weather_code": 3,
-          "temp": 17.5,
-          "precip": 6.6,
+          "temp": 17.4,
+          "precip": 6.8,
           "prob": 65,
           "rain_level": "やや強い雨（本降り）",
           "rain_color": "#2563eb"
@@ -3184,8 +4199,8 @@
         {
           "time": "05:00",
           "weather_code": 3,
-          "temp": 17.7,
-          "precip": 7.7,
+          "temp": 17.8,
+          "precip": 7.8,
           "prob": 65,
           "rain_level": "やや強い雨（本降り）",
           "rain_color": "#2563eb"
@@ -3202,8 +4217,8 @@
         {
           "time": "07:00",
           "weather_code": 3,
-          "temp": 17.4,
-          "precip": 6.3,
+          "temp": 17.5,
+          "precip": 7.0,
           "prob": 80,
           "rain_level": "やや強い雨（本降り）",
           "rain_color": "#2563eb"
@@ -3211,8 +4226,8 @@
         {
           "time": "08:00",
           "weather_code": 3,
-          "temp": 17.3,
-          "precip": 5.9,
+          "temp": 17.2,
+          "precip": 6.6,
           "prob": 69,
           "rain_level": "やや強い雨（本降り）",
           "rain_color": "#2563eb"
@@ -3220,8 +4235,8 @@
         {
           "time": "09:00",
           "weather_code": 1,
-          "temp": 17.6,
-          "precip": 5.0,
+          "temp": 17.5,
+          "precip": 5.9,
           "prob": 64,
           "rain_level": "やや強い雨（本降り）",
           "rain_color": "#2563eb"
@@ -3230,34 +4245,34 @@
           "time": "10:00",
           "weather_code": 1,
           "temp": 18.4,
-          "precip": 1.1,
-          "prob": 69,
-          "rain_level": "小雨（シトシト）",
-          "rain_color": "#0284c7"
+          "precip": 0.3,
+          "prob": 44,
+          "rain_level": "霧雨・パラパラ",
+          "rain_color": "#0ea5e9"
         },
         {
           "time": "11:00",
           "weather_code": 1,
-          "temp": 19.3,
-          "precip": 0.6,
-          "prob": 80,
+          "temp": 19.1,
+          "precip": 0.2,
+          "prob": 55,
           "rain_level": "霧雨・パラパラ",
           "rain_color": "#0ea5e9"
         },
         {
           "time": "12:00",
           "weather_code": 2,
-          "temp": 20.2,
-          "precip": 0.2,
+          "temp": 19.8,
+          "precip": 1.0,
           "prob": 67,
-          "rain_level": "霧雨・パラパラ",
-          "rain_color": "#0ea5e9"
+          "rain_level": "小雨（シトシト）",
+          "rain_color": "#0284c7"
         },
         {
           "time": "13:00",
           "weather_code": 2,
-          "temp": 20.5,
-          "precip": 0.3,
+          "temp": 20.1,
+          "precip": 0.8,
           "prob": 79,
           "rain_level": "霧雨・パラパラ",
           "rain_color": "#0ea5e9"
@@ -3265,8 +4280,8 @@
         {
           "time": "14:00",
           "weather_code": 1,
-          "temp": 20.7,
-          "precip": 0.4,
+          "temp": 20.3,
+          "precip": 0.5,
           "prob": 92,
           "rain_level": "霧雨・パラパラ",
           "rain_color": "#0ea5e9"
@@ -3274,7 +4289,7 @@
         {
           "time": "15:00",
           "weather_code": 1,
-          "temp": 20.7,
+          "temp": 20.1,
           "precip": 0.4,
           "prob": 100,
           "rain_level": "霧雨・パラパラ",
@@ -3283,8 +4298,8 @@
         {
           "time": "16:00",
           "weather_code": 3,
-          "temp": 20.5,
-          "precip": 1.5,
+          "temp": 20.0,
+          "precip": 1.7,
           "prob": 100,
           "rain_level": "小雨（シトシト）",
           "rain_color": "#0284c7"
@@ -3292,8 +4307,8 @@
         {
           "time": "17:00",
           "weather_code": 51,
-          "temp": 20.3,
-          "precip": 4.9,
+          "temp": 19.8,
+          "precip": 3.4,
           "prob": 98,
           "rain_level": "やや強い雨（本降り）",
           "rain_color": "#2563eb"
@@ -3301,8 +4316,8 @@
         {
           "time": "18:00",
           "weather_code": 51,
-          "temp": 20.4,
-          "precip": 0.5,
+          "temp": 20.0,
+          "precip": 0.3,
           "prob": 96,
           "rain_level": "霧雨・パラパラ",
           "rain_color": "#0ea5e9"
@@ -3310,8 +4325,8 @@
         {
           "time": "19:00",
           "weather_code": 1,
-          "temp": 20.7,
-          "precip": 0.3,
+          "temp": 20.6,
+          "precip": 0.2,
           "prob": 97,
           "rain_level": "霧雨・パラパラ",
           "rain_color": "#0ea5e9"
@@ -3319,14 +4334,279 @@
         {
           "time": "20:00",
           "weather_code": 1,
-          "temp": 21.1,
-          "precip": 0.4,
+          "temp": 20.7,
+          "precip": 0.8,
           "prob": 99,
+          "rain_level": "霧雨・パラパラ",
+          "rain_color": "#0ea5e9"
+        },
+        {
+          "time": "21:00",
+          "weather_code": 1,
+          "temp": 21.3,
+          "precip": 0.8,
+          "prob": 100,
           "rain_level": "霧雨・パラパラ",
           "rain_color": "#0ea5e9"
         }
       ],
       "daily": [
+        {
+          "date": "09/05",
+          "weather_code": 3,
+          "temp_max": 28.1,
+          "temp_min": 24.0,
+          "precip_sum": 0.0,
+          "prob_max": 10
+        },
+        {
+          "date": "09/06",
+          "weather_code": 55,
+          "temp_max": 26.7,
+          "temp_min": 23.2,
+          "precip_sum": 3.1,
+          "prob_max": 77
+        },
+        {
+          "date": "09/07",
+          "weather_code": 51,
+          "temp_max": 27.4,
+          "temp_min": 24.6,
+          "precip_sum": 0.4,
+          "prob_max": 67
+        },
+        {
+          "date": "09/08",
+          "weather_code": 51,
+          "temp_max": 27.2,
+          "temp_min": 25.3,
+          "precip_sum": 0.6,
+          "prob_max": 94
+        },
+        {
+          "date": "09/09",
+          "weather_code": 51,
+          "temp_max": 26.6,
+          "temp_min": 24.0,
+          "precip_sum": 1.7,
+          "prob_max": 86
+        },
+        {
+          "date": "09/10",
+          "weather_code": 61,
+          "temp_max": 24.9,
+          "temp_min": 21.9,
+          "precip_sum": 2.1,
+          "prob_max": 80
+        },
+        {
+          "date": "09/11",
+          "weather_code": 63,
+          "temp_max": 26.5,
+          "temp_min": 22.0,
+          "precip_sum": 14.6,
+          "prob_max": 98
+        },
+        {
+          "date": "09/12",
+          "weather_code": 2,
+          "temp_max": 27.6,
+          "temp_min": 23.9,
+          "precip_sum": 0.0,
+          "prob_max": 71
+        },
+        {
+          "date": "09/13",
+          "weather_code": 61,
+          "temp_max": 28.0,
+          "temp_min": 25.0,
+          "precip_sum": 5.8,
+          "prob_max": 100
+        },
+        {
+          "date": "09/14",
+          "weather_code": 55,
+          "temp_max": 25.9,
+          "temp_min": 23.2,
+          "precip_sum": 5.1,
+          "prob_max": 96
+        },
+        {
+          "date": "09/15",
+          "weather_code": 51,
+          "temp_max": 26.5,
+          "temp_min": 23.0,
+          "precip_sum": 0.2,
+          "prob_max": 96
+        },
+        {
+          "date": "09/16",
+          "weather_code": 3,
+          "temp_max": 27.3,
+          "temp_min": 23.6,
+          "precip_sum": 0.0,
+          "prob_max": 20
+        },
+        {
+          "date": "09/17",
+          "weather_code": 3,
+          "temp_max": 27.9,
+          "temp_min": 23.4,
+          "precip_sum": 0.0,
+          "prob_max": 12
+        },
+        {
+          "date": "09/18",
+          "weather_code": 55,
+          "temp_max": 26.4,
+          "temp_min": 23.1,
+          "precip_sum": 4.1,
+          "prob_max": 94
+        },
+        {
+          "date": "09/19",
+          "weather_code": 61,
+          "temp_max": 24.6,
+          "temp_min": 23.4,
+          "precip_sum": 7.2,
+          "prob_max": 95
+        },
+        {
+          "date": "09/20",
+          "weather_code": 51,
+          "temp_max": 25.8,
+          "temp_min": 23.5,
+          "precip_sum": 0.3,
+          "prob_max": 86
+        },
+        {
+          "date": "09/21",
+          "weather_code": 3,
+          "temp_max": 24.8,
+          "temp_min": 23.1,
+          "precip_sum": 0.0,
+          "prob_max": 41
+        },
+        {
+          "date": "09/22",
+          "weather_code": 1,
+          "temp_max": 25.7,
+          "temp_min": 22.6,
+          "precip_sum": 0.0,
+          "prob_max": 0
+        },
+        {
+          "date": "09/23",
+          "weather_code": 1,
+          "temp_max": 24.8,
+          "temp_min": 21.2,
+          "precip_sum": 0.0,
+          "prob_max": 0
+        },
+        {
+          "date": "09/24",
+          "weather_code": 2,
+          "temp_max": 24.7,
+          "temp_min": 20.8,
+          "precip_sum": 0.0,
+          "prob_max": 0
+        },
+        {
+          "date": "09/25",
+          "weather_code": 3,
+          "temp_max": 26.1,
+          "temp_min": 21.2,
+          "precip_sum": 0.0,
+          "prob_max": 0
+        },
+        {
+          "date": "09/26",
+          "weather_code": 65,
+          "temp_max": 22.6,
+          "temp_min": 21.0,
+          "precip_sum": 48.1,
+          "prob_max": 100
+        },
+        {
+          "date": "09/27",
+          "weather_code": 63,
+          "temp_max": 24.6,
+          "temp_min": 22.6,
+          "precip_sum": 30.0,
+          "prob_max": 100
+        },
+        {
+          "date": "09/28",
+          "weather_code": 63,
+          "temp_max": 25.6,
+          "temp_min": 22.0,
+          "precip_sum": 35.0,
+          "prob_max": 100
+        },
+        {
+          "date": "09/29",
+          "weather_code": 51,
+          "temp_max": 25.7,
+          "temp_min": 21.9,
+          "precip_sum": 1.0,
+          "prob_max": 84
+        },
+        {
+          "date": "09/30",
+          "weather_code": 1,
+          "temp_max": 25.7,
+          "temp_min": 21.7,
+          "precip_sum": 0.0,
+          "prob_max": 0
+        },
+        {
+          "date": "10/01",
+          "weather_code": 1,
+          "temp_max": 25.3,
+          "temp_min": 20.8,
+          "precip_sum": 0.0,
+          "prob_max": 39
+        },
+        {
+          "date": "10/02",
+          "weather_code": 2,
+          "temp_max": 23.4,
+          "temp_min": 20.2,
+          "precip_sum": 0.0,
+          "prob_max": 0
+        },
+        {
+          "date": "10/03",
+          "weather_code": 3,
+          "temp_max": 24.9,
+          "temp_min": 19.2,
+          "precip_sum": 0.0,
+          "prob_max": 21
+        },
+        {
+          "date": "10/04",
+          "weather_code": 51,
+          "temp_max": 22.5,
+          "temp_min": 20.3,
+          "precip_sum": 0.6,
+          "prob_max": 73
+        },
+        {
+          "date": "10/05",
+          "weather_code": 2,
+          "temp_max": 24.0,
+          "temp_min": 20.3,
+          "precip_sum": 0.0,
+          "prob_max": 0
+        },
+        {
+          "date": "10/06",
+          "weather_code": 3,
+          "temp_max": 21.9,
+          "temp_min": 18.7,
+          "precip_sum": 0.0,
+          "prob_max": 98
+        },
         {
           "date": "10/07",
           "weather_code": 2,
