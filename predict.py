@@ -171,11 +171,6 @@ def check_jma_radar_nowcast():
     return None
 
 def fetch_complete_data(lat, lon):
-    """
-    1. 5地点空間スキャン（中心＋東西南北150km）＋ 上空500hPa/850hPa ＋ 衛星放射量
-    2. 気象衛星専用API（satellite_radiation_seamless）の直接観測データ
-    3. 世界4大気象機関（日本JMA / 欧州ECMWF / 米国GFS / ドイツICON）の7日間予測
-    """
     lats = f"{lat},{lat},{round(lat-1.5, 4)},{round(lat+1.5, 4)},{lat}"
     lons = f"{lon},{round(lon-1.6, 4)},{lon},{lon},{round(lon+1.6, 4)}"
 
@@ -190,7 +185,6 @@ def fetch_complete_data(lat, lon):
     res_spatial.raise_for_status()
     spatial_list = res_spatial.json()
 
-    # 気象衛星（Himawari等）直接観測の放射データ取得
     sat_df = None
     has_satellite = False
     try:
@@ -213,7 +207,6 @@ def fetch_complete_data(lat, lon):
     except Exception:
         sat_df = None
 
-    # 世界4大スパコン（JMA・ECMWF・GFS・ICON）一括取得
     url_models = (
         f"https://api.open-meteo.com/v1/forecast?"
         f"latitude={lat}&longitude={lon}"
@@ -259,36 +252,30 @@ def build_complete_features(spatial_list, sat_df, models_df):
         df["sat_api_dir"] = np.nan
         df["sat_api_dif"] = np.nan
 
-    # ★気象衛星・放射エネルギー＆雲の光学的厚み（日射遮蔽率）の計算
     sw = df["sat_api_sw"].fillna(df.get("shortwave_radiation", pd.Series(0.0, index=df.index))).fillna(0)
     direct = df["sat_api_dir"].fillna(df.get("direct_radiation", pd.Series(0.0, index=df.index))).fillna(0)
     diffuse = df["sat_api_dif"].fillna(df.get("diffuse_radiation", pd.Series(0.0, index=df.index))).fillna(0)
 
     df["sat_shortwave_rad"] = sw
-    # 直達日射がゼロで散乱日射だけが多い＝衛星から見て分厚い雨雲に覆われている指標（0〜100%）
     total_rad = (direct + diffuse).replace(0, np.nan)
     opacity = ((diffuse / total_rad) * 100.0).fillna(df["cloud_cover"]).clip(0, 100)
     df["sat_cloud_opacity"] = opacity
 
-    # 地上物理指標
     df["dew_point_spread"] = (df["temperature_2m"] - df["dew_point_2m"]).clip(lower=0)
     df["pressure_diff_3h"] = df["pressure_msl"].diff(3).fillna(0)
     df["pressure_diff_12h"] = df["pressure_msl"].diff(12).fillna(0)
     df["humidity_diff_3h"] = df["relative_humidity_2m"].diff(3).fillna(0)
     df["moisture_wind_index"] = (df["wind_speed_10m"] * df["relative_humidity_2m"]) / 100.0
 
-    # 周辺150km空間前線・雨雲接近指標
     df["west_pressure_gradient"] = (w_df["pressure_msl"] - df["pressure_msl"]).fillna(0)
     df["west_precip_signal"] = w_df["precipitation"].fillna(0)
     df["north_south_temp_gradient"] = (s_df["temperature_2m"] - n_df["temperature_2m"]).fillna(0)
     df["south_moisture_surge"] = ((s_df["relative_humidity_2m"] - df["relative_humidity_2m"]) * 0.5 + (s_df["temperature_2m"] - df["temperature_2m"]) * 2.0).fillna(0)
 
-    # 高層天気図（上空5500m・1500m）指標
     df["upper_500_temp"] = df.get("temperature_500hPa", pd.Series(-15.0, index=df.index)).fillna(-15.0)
     df["upper_850_humidity"] = df.get("relative_humidity_850hPa", df["relative_humidity_2m"]).fillna(df["relative_humidity_2m"])
     df["vertical_instability"] = (df["temperature_2m"] - df["upper_500_temp"]).fillna(25.0)
 
-    # ★時間差（ラグ）連続性特徴量（雨が降り続いているか・止みかけているか）
     df["precip_lag_1h"] = df["precipitation"].shift(1).fillna(0)
     df["precip_lag_3h"] = df["precipitation"].shift(3).fillna(0)
 
@@ -364,7 +351,6 @@ def generate_complete_logs(
     top_reasons = [f"{FEATURE_NAMES_JA[features[i]]}: {importances[i]*100:.1f}%" for i in top_indices]
     logs.append(f"【AIが重視した衛星・空間・高層指標トップ4】{' / '.join(top_reasons)}")
 
-    # 衛星雲厚＆上空5500m寒気＆空間スキャン
     max_opacity_row = future_24h_df.loc[future_24h_df["sat_cloud_opacity"].idxmax()]
     max_instab_row = future_24h_df.loc[future_24h_df["vertical_instability"].idxmax()]
     max_west_rain_row = future_24h_df.loc[future_24h_df["west_precip_signal"].idxmax()]
@@ -423,11 +409,11 @@ def train_and_predict(loc_key, loc_info, radar_time):
 
     now_dt = datetime.now(JST)
     now_str = now_dt.strftime("%Y-%m-%dT%H:00")
+    today_str = now_dt.strftime("%Y-%m-%d")
 
     new_past_df = hourly[hourly["time"] < now_str].dropna(subset=["temperature_2m", "precipitation", "pressure_msl"]).copy()
     future_all_df = hourly[hourly["time"] >= now_str].copy().reset_index(drop=True)
 
-    # v4履歴ファイル（気象衛星放射・雲厚＋ラグ＋高層＋空間23次元）
     history_path = f"data/{loc_key}_history_v4.csv"
     if os.path.exists(history_path):
         old_past_df = pd.read_csv(history_path)
@@ -451,30 +437,24 @@ def train_and_predict(loc_key, loc_info, radar_time):
     train_df = past_df.iloc[:split_idx]
     val_df = past_df.iloc[split_idx:]
 
-    # 直近2週間(336時間)の季節トレンドを重視するサンプル重み
     n_train = len(train_df)
     weights_train = np.linspace(0.6, 1.5, n_train)
 
-    # 1. 気温専用AI
     temp_model = HistGradientBoostingRegressor(max_iter=200, learning_rate=0.05, max_depth=8, random_state=42)
     temp_model.fit(train_df[features], train_df["temperature_2m"], sample_weight=weights_train)
     val_temp_preds = temp_model.predict(val_df[features])
     mae_temp = mean_absolute_error(val_df["temperature_2m"], val_temp_preds)
     temp_bias = float(np.mean(val_temp_preds - val_df["temperature_2m"]))
 
-    # 2. 降水量専用AI
     precip_model = HistGradientBoostingRegressor(max_iter=200, learning_rate=0.05, max_depth=8, random_state=42)
     precip_model.fit(train_df[features], train_df["precipitation"], sample_weight=weights_train)
     mae_precip = mean_absolute_error(val_df["precipitation"], precip_model.predict(val_df[features]))
 
-    # 3. 雲量（晴れ・曇り判定）専用AI
     cloud_model = HistGradientBoostingRegressor(max_iter=150, learning_rate=0.05, max_depth=7, random_state=42)
 
-    # 重要度解析モデル
     imp_model = RandomForestRegressor(n_estimators=60, max_depth=8, random_state=42)
     imp_model.fit(past_df[features].fillna(0), past_df["precipitation"])
 
-    # 全蓄積データで最終再学習（直近重み付き）
     weights_all = np.linspace(0.6, 1.5, len(past_df))
     temp_model.fit(past_df[features], past_df["temperature_2m"], sample_weight=weights_all)
     precip_model.fit(past_df[features], past_df["precipitation"], sample_weight=weights_all)
@@ -484,7 +464,6 @@ def train_and_predict(loc_key, loc_info, radar_time):
     joblib.dump(precip_model, f"models/{loc_key}_precip.pkl")
     joblib.dump(cloud_model, f"models/{loc_key}_cloud.pkl")
 
-    # 未来7日間（168時間すべて）に対して3モデルAIが独自予測を実行
     X_future_all = future_all_df[features].fillna(0)
     ai_temps_all = temp_model.predict(X_future_all)
     ai_precips_all = precip_model.predict(X_future_all)
@@ -598,7 +577,14 @@ def train_and_predict(loc_key, loc_info, radar_time):
     future_all_df["consensus_note"] = consensus_notes
     future_all_df["date_str"] = future_all_df["time"].str.slice(0, 10)
 
+    # ★【バグ修正】過去92日分を除外し、今日(today_str)以降の未来7日間だけを抽出！
     daily = pd.DataFrame(spatial_list[0]["daily"])
+    daily = daily[daily["time"] >= today_str].head(7).reset_index(drop=True)
+
+    # 今日の最高・最低気温は「すでに過ぎた今日の時間帯」も含めた1日全体から計算する
+    hourly["date_str"] = hourly["time"].str.slice(0, 10)
+    today_past_hours = hourly[(hourly["date_str"] == today_str) & (hourly["time"] < now_str)]
+
     daily_output = []
     for _, row in daily.iterrows():
         d_str = row["time"]
@@ -606,9 +592,15 @@ def train_and_predict(loc_key, loc_info, radar_time):
 
         if not day_h.empty:
             w_phrase, w_icon = build_daily_transition_text(day_h)
-            t_max = round(float(day_h["ai_final_temp"].max()), 1)
-            t_min = round(float(day_h["ai_final_temp"].min()), 1)
-            p_sum = round(float(day_h["ai_final_precip"].sum()), 1)
+            if d_str == today_str and not today_past_hours.empty:
+                t_max = round(max(float(day_h["ai_final_temp"].max()), float(today_past_hours["temperature_2m"].max())), 1)
+                t_min = round(min(float(day_h["ai_final_temp"].min()), float(today_past_hours["temperature_2m"].min())), 1)
+                p_sum = round(float(day_h["ai_final_precip"].sum()) + float(today_past_hours["precipitation"].sum()), 1)
+            else:
+                t_max = round(float(day_h["ai_final_temp"].max()), 1)
+                t_min = round(float(day_h["ai_final_temp"].min()), 1)
+                p_sum = round(float(day_h["ai_final_precip"].sum()), 1)
+
             p_max = int(day_h["ai_final_prob"].max())
             avg_conf = int(day_h["confidence"].mean())
             peak_idx = day_h["ai_final_precip"].idxmax()
