@@ -2,7 +2,6 @@ name: Auto Train and Update Weather AI
 
 on:
   schedule:
-    # 10分おきに自動実行
     - cron: '*/10 * * * *'
   workflow_dispatch:
 
@@ -20,13 +19,14 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+          cache: 'pip'
 
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           pip install requests pandas numpy scikit-learn joblib
 
-      - name: Run AI Training & Prediction
+      - name: Run Complete AI Training & Prediction
         run: python predict.py
 
       - name: Commit and Push updated weather data
@@ -34,4 +34,4 @@ jobs:
           git config user.name "Weather-AI-Bot"
           git config user.email "bot@users.noreply.github.com"
           git add weather_data.json models/ data/
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Update AI weather forecast & accumulate training data" && git push)
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update Complete AI weather forecast & accumulate v4 data" && git push)
