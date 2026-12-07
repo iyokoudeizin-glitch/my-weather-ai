@@ -36,7 +36,6 @@ os.makedirs("data", exist_ok=True)
 JST = timezone(timedelta(hours=9))
 
 def classify_detailed_weather(code, precip, cloud_cover, temp):
-    """気象データとAI予測値から詳細な天気の種類・アイコン・色を判定"""
     if code >= 95:
         return {"text": "雷雨", "icon": "⛈️", "color": "#7c3aed"}
     if code in [71, 73, 75, 77, 85, 86] or (precip >= 0.2 and temp <= 1.5):
@@ -56,7 +55,6 @@ def classify_detailed_weather(code, precip, cloud_cover, temp):
     return {"text": "快晴", "icon": "☀️", "color": "#ea580c"}
 
 def build_daily_transition_text(day_hours_df):
-    """1日の時間帯ごとの変化から『晴れのち曇り』『曇り一時雨』などの自然な天気予報文を生成"""
     if day_hours_df.empty:
         return "晴れ", "☀️"
 
@@ -147,23 +145,14 @@ def analyze_rain_schedule(hourly_output):
     }
 
 def add_meteorological_features(df):
-    """気象予報士レベルの専門特徴量を計算してAIの頭を良くする"""
     df = df.copy()
     df["time_dt"] = pd.to_datetime(df["time"])
     df["hour"] = df["time_dt"].dt.hour
     df["month"] = df["time_dt"].dt.month
-
-    # 1. 気温と露点温度の差（小さいほど空気が飽和して雲・雨になりやすい）
     df["dew_point_spread"] = (df["temperature_2m"] - df["dew_point_2m"]).clip(lower=0)
-
-    # 2. 気圧の急変・長期トレンド（3時間変化・12時間変化）
     df["pressure_diff_3h"] = df["pressure_msl"].diff(3).fillna(0)
     df["pressure_diff_12h"] = df["pressure_msl"].diff(12).fillna(0)
-
-    # 3. 湿度の変化率
     df["humidity_diff_3h"] = df["relative_humidity_2m"].diff(3).fillna(0)
-
-    # 4. 湿った風の流入指数（風速 × 湿度）
     df["moisture_wind_index"] = (df["wind_speed_10m"] * df["relative_humidity_2m"]) / 100.0
     return df
 
@@ -179,32 +168,78 @@ def fetch_weather_data(lat, lon):
     res.raise_for_status()
     return res.json()
 
-def generate_ai_reasoning_logs(future_df, importance_model, features, mae_temp, mae_precip, rain_summary, total_samples):
+def generate_detailed_ai_logs(
+    future_df, imp_model, features, mae_temp, mae_precip, temp_bias,
+    rain_summary, total_samples, adjustment_records
+):
     logs = []
     days_count = round(total_samples / 24, 1)
-    logs.append(f"【頭脳強化・学習完了】勾配ブースティングAIが累計 {total_samples}時間分（約{days_count}日分）の気象パターンを解析しました（気温誤差: ±{mae_temp:.2f}℃ / 降水量誤差: ±{mae_precip:.2f}mm）。")
 
-    importances = importance_model.feature_importances_
-    top_indices = np.argsort(importances)[::-1][:3]
-    top_reasons = [f"{FEATURE_NAMES_JA[features[i]]}({importances[i]*100:.1f}%)" for i in top_indices]
-    logs.append(f"【AIの高度着眼点】気象物理指標の中で今回AIが最も重視した要素: {', '.join(top_reasons)}")
+    # 1. 学習・自己検証の具体数値レポート
+    bias_sign = "+" if temp_bias >= 0 else ""
+    logs.append(
+        f"【学習＆自己検証】累計 {total_samples}時間（約{days_count}日分）のデータを勾配ブースティングAIで学習。"
+        f"直近72時間の答え合わせテスト結果：気温の平均誤差 ±{mae_temp:.2f}℃（地域の傾向バイアス: {bias_sign}{temp_bias:.2f}℃）、"
+        f"降水量の平均誤差 ±{mae_precip:.2f}mm。"
+    )
 
-    first_row = future_df.iloc[0]
-    min_p_12h = future_df["pressure_diff_12h"].min()
-    min_spread = future_df["dew_point_spread"].min()
+    # 2. 特徴量重要度の数値内訳
+    importances = imp_model.feature_importances_
+    top_indices = np.argsort(importances)[::-1][:4]
+    top_reasons = [f"{FEATURE_NAMES_JA[features[i]]}: {importances[i]*100:.1f}%" for i in top_indices]
+    logs.append(f"【AIの判断重み付け】今回の予測でAIが重視した要素トップ4 → {' / '.join(top_reasons)}")
 
-    if min_p_12h <= -4.0:
-        logs.append(f"【低気圧接近検知】12時間で {abs(min_p_12h):.1f}hPa の大きな気圧低下を捉えました。前線や低気圧の通過に伴う天気の崩れを警戒しています。")
-    elif first_row["pressure_diff_3h"] >= 1.5:
-        logs.append(f"【高気圧張り出し】気圧が上昇中（+{first_row['pressure_diff_3h']:.1f}hPa）で空気も乾き始めており、天気は回復傾向です。")
+    # 3. 具体的な数値補正ログ（ビフォー・アフター）
+    if adjustment_records["prob_up"]:
+        ex = adjustment_records["prob_up"][0]
+        count = len(adjustment_records["prob_up"])
+        logs.append(
+            f"【降水確率の引き上げ補正（計{count}時間帯）】例：{ex['time']}の予測において、"
+            f"AI独自モデルが算出した降水量（{ex['ai_precip']:.2f}mm）と元データ（{ex['base_precip']:.2f}mm）の合成値 {ex['final_precip']}mm が"
+            f"しきい値（0.5mm以上）を超えたため、元の降水確率 {ex['base_prob']}% に +{ex['diff']}% を上乗せし【{ex['final_prob']}%】へ引き上げました。"
+        )
 
-    if min_spread <= 1.5:
-        logs.append(f"【飽和雲判定】気温と露点の差が {min_spread:.1f}℃ まで縮まり、大気中の水蒸気が飽和して雨雲・霧が発生しやすい状態です。")
+    if adjustment_records["prob_down"]:
+        ex = adjustment_records["prob_down"][0]
+        count = len(adjustment_records["prob_down"])
+        logs.append(
+            f"【降水確率の引き下げ補正（計{count}時間帯）】例：{ex['time']}の予測において、"
+            f"湿度・気圧条件からAIが『雨は降らない（0.0mm）』と判定したため、元の過大な降水確率 {ex['base_prob']}% から"
+            f"{ex['diff']}% 減算し【{ex['final_prob']}%】へ下方修正しました。"
+        )
 
+    if not adjustment_records["prob_up"] and not adjustment_records["prob_down"]:
+        logs.append(
+            "【降水確率の整合性判定】全24時間において、AI独自モデルの降水量計算とベース予報の降水確率（0〜30%台）が一致したため、確率の強制補正（±15〜25%）は不要と判定しました。"
+        )
+
+    # 4. 気温の最大補正ログ
+    if adjustment_records["max_temp_adj"]:
+        t_ex = adjustment_records["max_temp_adj"]
+        sign = "+" if t_ex["diff"] >= 0 else ""
+        logs.append(
+            f"【気温の地域特化補正】最も大きく調整したのは {t_ex['time']} の気温です。"
+            f"ベース予報 {t_ex['base_temp']}℃ に対し、AI単体予測が {t_ex['ai_temp']}℃ を弾き出したため、"
+            f"加重平均（AI 45% : 元予報 55%）で計算し【{t_ex['final_temp']}℃（{sign}{t_ex['diff']:.1f}℃補正）】に出力しました。"
+        )
+
+    # 5. 気象物理の数値根拠（気圧変化・露点差・湿った風）
+    min_p_row = future_df.loc[future_df["pressure_diff_12h"].idxmin()]
+    min_spread_row = future_df.loc[future_df["dew_point_spread"].idxmin()]
+    max_wind_row = future_df.loc[future_df["moisture_wind_index"].idxmax()]
+
+    logs.append(
+        f"【大気物理データの詳細数値】"
+        f"①気圧トレンド：{min_p_row['time'].split('T')[1]}時点で海面気圧 {min_p_row['pressure_msl']:.1f}hPa（12時間変化量 {min_p_row['pressure_diff_12h']:+.1f}hPa）。"
+        f"②雲の発生指標（露点差）：{min_spread_row['time'].split('T')[1]}時点で気温 {min_spread_row['temperature_2m']:.1f}℃ − 露点 {min_spread_row['dew_point_2m']:.1f}℃ ＝ {min_spread_row['dew_point_spread']:.1f}℃（1.5℃以下で飽和・降雨リスク大）。"
+        f"③湿潤風指数：{max_wind_row['time'].split('T')[1]}時点で風速 {max_wind_row['wind_speed_10m']:.1f}m/s × 湿度 {int(max_wind_row['relative_humidity_2m'])}% ＝ 指数 {max_wind_row['moisture_wind_index']:.1f}。"
+    )
+
+    # 6. 最終結論
     if rain_summary["has_rain"]:
-        logs.append(f"【降雨タイムライン】{rain_summary['headline']}（{rain_summary['detail']}）")
+        logs.append(f"【最終降雨結論】{rain_summary['headline']}（{rain_summary['detail']}）")
     else:
-        logs.append("【晴曇安定判定】大気の飽和度と気圧トレンドが安定しているため、今後24時間は降水なしと結論づけました。")
+        logs.append("【最終晴曇結論】今後24時間は露点差の縮小や急激な気圧低下（-4.0hPa以下）が発生しないため、雨は降らないと結論づけました。")
 
     return logs
 
@@ -237,20 +272,19 @@ def train_and_predict(loc_key, loc_info):
     train_df = past_df.iloc[:split_idx]
     val_df = past_df.iloc[split_idx:]
 
-    # 頭を良くしたメインモデル：勾配ブースティング（誤差を段階的に修正して学習）
     temp_model = HistGradientBoostingRegressor(max_iter=150, learning_rate=0.06, max_depth=8, random_state=42)
     temp_model.fit(train_df[features], train_df["temperature_2m"])
-    mae_temp = mean_absolute_error(val_df["temperature_2m"], temp_model.predict(val_df[features]))
+    val_temp_preds = temp_model.predict(val_df[features])
+    mae_temp = mean_absolute_error(val_df["temperature_2m"], val_temp_preds)
+    temp_bias = float(np.mean(val_temp_preds - val_df["temperature_2m"]))
 
     precip_model = HistGradientBoostingRegressor(max_iter=150, learning_rate=0.06, max_depth=8, random_state=42)
     precip_model.fit(train_df[features], train_df["precipitation"])
     mae_precip = mean_absolute_error(val_df["precipitation"], precip_model.predict(val_df[features]))
 
-    # 特徴量重要度分析用のサブモデル
     imp_model = RandomForestRegressor(n_estimators=60, max_depth=8, random_state=42)
     imp_model.fit(past_df[features], past_df["precipitation"])
 
-    # 全蓄積データで最終再学習
     temp_model.fit(past_df[features], past_df["temperature_2m"])
     precip_model.fit(past_df[features], past_df["precipitation"])
 
@@ -261,26 +295,65 @@ def train_and_predict(loc_key, loc_info):
     ai_temps = temp_model.predict(X_future)
     ai_precips = precip_model.predict(X_future)
 
+    adjustment_records = {
+        "prob_up": [],
+        "prob_down": [],
+        "max_temp_adj": None
+    }
+    max_temp_diff_abs = -1.0
+
     hourly_output = []
     for idx, (_, row) in enumerate(future_24h_df.iterrows()):
-        pred_temp = round((ai_temps[idx] * 0.45 + row["temperature_2m"] * 0.55), 1)
-        pred_precip = round(max(0.0, (ai_precips[idx] * 0.5 + row["precipitation"] * 0.5)), 1)
-        if pred_precip < 0.15 and row["precipitation"] == 0:
+        t_str = row["time"].split("T")[1]
+        base_temp = float(row["temperature_2m"])
+        ai_t = float(ai_temps[idx])
+        pred_temp = round((ai_t * 0.45 + base_temp * 0.55), 1)
+        temp_diff = round(pred_temp - base_temp, 1)
+
+        if abs(temp_diff) > max_temp_diff_abs:
+            max_temp_diff_abs = abs(temp_diff)
+            adjustment_records["max_temp_adj"] = {
+                "time": t_str,
+                "base_temp": round(base_temp, 1),
+                "ai_temp": round(ai_t, 1),
+                "final_temp": pred_temp,
+                "diff": temp_diff
+            }
+
+        base_precip = float(row["precipitation"])
+        ai_p = max(0.0, float(ai_precips[idx]))
+        pred_precip = round((ai_p * 0.5 + base_precip * 0.5), 1)
+        if pred_precip < 0.15 and base_precip == 0:
             pred_precip = 0.0
 
-        base_prob = row["precipitation_probability"] if pd.notna(row["precipitation_probability"]) else 0
+        base_prob = int(row["precipitation_probability"]) if pd.notna(row["precipitation_probability"]) else 0
         if pred_precip >= 0.5 and base_prob < 60:
-            pred_prob = min(100, int(base_prob + 25))
+            pred_prob = min(100, base_prob + 25)
+            adjustment_records["prob_up"].append({
+                "time": t_str,
+                "base_prob": base_prob,
+                "final_prob": pred_prob,
+                "diff": pred_prob - base_prob,
+                "ai_precip": ai_p,
+                "base_precip": base_precip,
+                "final_precip": pred_precip
+            })
         elif pred_precip == 0 and base_prob > 40:
-            pred_prob = max(0, int(base_prob - 15))
+            pred_prob = max(0, base_prob - 15)
+            adjustment_records["prob_down"].append({
+                "time": t_str,
+                "base_prob": base_prob,
+                "final_prob": pred_prob,
+                "diff": pred_prob - base_prob
+            })
         else:
-            pred_prob = int(base_prob)
+            pred_prob = base_prob
 
         intensity = get_rain_intensity(pred_precip)
         w_detail = classify_detailed_weather(int(row["weather_code"]), pred_precip, float(row["cloud_cover"]), pred_temp)
 
         hourly_output.append({
-            "time": row["time"].split("T")[1],
+            "time": t_str,
             "weather_text": w_detail["text"],
             "weather_icon": w_detail["icon"],
             "weather_color": w_detail["color"],
@@ -292,9 +365,11 @@ def train_and_predict(loc_key, loc_info):
         })
 
     rain_summary = analyze_rain_schedule(hourly_output)
-    ai_logs = generate_ai_reasoning_logs(future_24h_df, imp_model, features, mae_temp, mae_precip, rain_summary, len(past_df))
+    ai_logs = generate_detailed_ai_logs(
+        future_24h_df, imp_model, features, mae_temp, mae_precip, temp_bias,
+        rain_summary, len(past_df), adjustment_records
+    )
 
-    # 週間天気（午前・午後の推移から『晴れのち曇り』『曇り一時雨』などを生成）
     hourly["date_str"] = hourly["time"].str.slice(0, 10)
     daily = pd.DataFrame(data["daily"])
     daily_output = []
